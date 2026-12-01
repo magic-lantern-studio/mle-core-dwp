@@ -65,6 +65,7 @@
 #include "mle/DwpRoleDef.h"
 #include "mle/DwpDSOFile.h"
 #include "mle/DwpGroup.h"
+#include "mle/DwpGroupRef.h"
 #include "mle/DwpScene.h"
 #include "mle/DwpBoot.h"
 #include "mle/DwpHeaderFile.h"
@@ -155,6 +156,7 @@ void mleDwpInit(void)
 	MleDwpForumDef::initClass();			// deprecated
 	MleDwpSetDef::initClass();
 	MleDwpGroup::initClass();
+	MleDwpGroupRef::initClass();
 	MleDwpScene::initClass();
 	MleDwpHeaderFile::initClass();
 	MleDwpInclude::initClass();
