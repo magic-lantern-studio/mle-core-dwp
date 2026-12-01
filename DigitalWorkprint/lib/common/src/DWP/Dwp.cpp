@@ -52,6 +52,7 @@
 
 #include "mle/DwpActor.h"
 #include "mle/DwpActorDef.h"
+#include "mle/DwpActorSet.h"
 #include "mle/DwpActorTemplate.h"
 #include "mle/DwpForum.h"				// deprecated
 #include "mle/DwpForumDef.h"			// deprecated
@@ -141,6 +142,7 @@ void mleDwpInit(void)
 	// initClass workprint items.
 	MleDwpActor::initClass();
 	MleDwpActorDef::initClass();
+	MleDwpActorSet::initClass();
 	MleDwpActorTemplate::initClass();
 	MleDwpBoot::initClass();
 	MleDwpContainer::initClass();
