@@ -59,8 +59,13 @@ find_package(GTest REQUIRED)
 find_package(Threads REQUIRED)
 foreach(lib dwp mlmath mlutil)
   string(TOUPPER ${lib} upper)
+  if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(names ${lib}d ${lib})
+  else()
+    set(names ${lib} ${lib}d)
+  endif()
   find_library(${upper}_LIBRARY
-    NAMES ${lib}d ${lib}
+    NAMES ${names}
     HINTS $ENV{MLE_ROOT}/lib
     NO_DEFAULT_PATH)
   if (NOT ${upper}_LIBRARY)
