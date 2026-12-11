@@ -30,3 +30,9 @@
 DigitalWorkprint/lib/linux/DwpChecker/DWPChecker
 
 .DS_Store
+
+## Linux CMake: the Release and Debug build folders of the unit tests in
+## mle-core-env/build/linux/Makefile.tests
+
+/DigitalWorkprint/test/linux/*_release/
+/DigitalWorkprint/test/linux/*_debug/
