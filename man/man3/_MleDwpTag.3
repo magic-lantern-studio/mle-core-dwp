@@ -1,0 +1,96 @@
+.TH "_MleDwpTag" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+_MleDwpTag
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpTagDiscriminator\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBm_tag\fP"
+.br
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_next\fP"
+.br
+.in -1c
+.SH "Member Function Documentation"
+.PP 
+.SS "void _MleDwpTag::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void _MleDwpTag::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * _MleDwpTag::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * _MleDwpTag::operator new[] (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fB_MleDwpTag\fP* _MleDwpTag::m_next"
+
+.SS "char* _MleDwpTag::m_tag"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

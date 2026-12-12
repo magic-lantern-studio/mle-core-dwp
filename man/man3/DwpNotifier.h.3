@@ -1,0 +1,88 @@
+.TH "mle/DwpNotifier.h" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/DwpNotifier.h \- This file defines the notification API used by the Magic Lantern Digital Workprint Library API\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mle/Dwp\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMleDwpNotifierEntry\fP"
+.br
+.RI "This is the struct managed by a notifier Its use is internal for the most part, but is made public for any exceptions\&. "
+.ti -1c
+.RI "class \fBMleDwpNotifierPool\fP"
+.br
+.RI "A collection of available notifiers\&. "
+.ti -1c
+.RI "class \fBMleDwpNotifier\fP"
+.br
+.RI "This class implements an Observable pattern with notification callbacks\&. "
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef void(* \fBMleDwpNotifierFunc\fP) (const void *data, \fBMleDwpNotifierType\fP type, const void *client)"
+.br
+.RI "This is a typedef for the notifier callback function pointer\&. "
+.in -1c
+.SS "Enumerations"
+
+.in +1c
+.ti -1c
+.RI "enum \fBMleDwpNotifierType\fP { \fBMleDwpDeleteNotification\fP, \fBMleDwpChangeNotification\fP, \fBMleDwpCreateNotification\fP, \fBMleDwpChildInsertedNotification\fP, \fBMleDwpChildRemovedNotification\fP, \fBMleDwpDescendentInsertedNotification\fP, \fBMleDwpDescendentRemovedNotification\fP }"
+.br
+.RI "An enumeration of notification types\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file defines the notification API used by the Magic Lantern Digital Workprint Library API\&. 
+
+
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef void(* MleDwpNotifierFunc) (const void *data, \fBMleDwpNotifierType\fP type, const void *client)"
+
+.PP
+This is a typedef for the notifier callback function pointer\&. 
+.SH "Enumeration Type Documentation"
+.PP 
+.SS "enum \fBMleDwpNotifierType\fP"
+
+.PP
+An enumeration of notification types\&. 
+.PP
+\fBEnumerator\fP
+.in +1c
+.TP
+\fB\fIMleDwpDeleteNotification \fP\fP
+When destructor executes\&. 
+.TP
+\fB\fIMleDwpChangeNotification \fP\fP
+When various attributes change\&. 
+.TP
+\fB\fIMleDwpCreateNotification \fP\fP
+When constructor executes\&. 
+.TP
+\fB\fIMleDwpChildInsertedNotification \fP\fP
+When a child is added to KEY item\&. 
+.TP
+\fB\fIMleDwpChildRemovedNotification \fP\fP
+When a child is removed from KEY\&. 
+.TP
+\fB\fIMleDwpDescendentInsertedNotification \fP\fP
+Child, grandchild etc\&. added to KEY\&. 
+.TP
+\fB\fIMleDwpDescendentRemovedNotification \fP\fP
+Child, grandchild removed from KEY\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

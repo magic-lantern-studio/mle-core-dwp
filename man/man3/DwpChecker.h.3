@@ -1,0 +1,140 @@
+.TH "mle/DwpChecker.h" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/DwpChecker.h \- Magic Lantern Digital Workprint Library API\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mle/mlErrno\&.h'\fP
+.br
+\fR#include 'mle/DwpItem\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleDwpChecker\fP"
+.br
+.RI "This class checks an in-memory workprint for problems\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_DWP_CHECK_NOFLAGS\fP   0x00000000"
+.br
+.RI "Macro constant\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_CHECK_TOOLSMASK\fP   0x0000ffff"
+.br
+.RI "Macro constant\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_CHECK_TARGETMASK\fP   0x00ff0000"
+.br
+.RI "Macro constant\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_CHECK_TARGET_SGI\fP   0x00010000"
+.br
+.RI "Macro constant\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_CHECK_TARGET_PC\fP   0x00020000"
+.br
+.RI "Macro constant\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_CHECK_TARGET_LINUX\fP   0x00040000"
+.br
+.RI "Macro constant\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_TargetIsSet\fP(checker)       ((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP)"
+.br
+.RI "Macro function\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_TargetIsSGI\fP(checker)       (((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP) == \fBMLE_DWP_CHECK_TARGET_SGI\fP)"
+.br
+.RI "Macro function\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_TargetIsPC\fP(checker)       (((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP) == \fBMLE_DWP_CHECK_TARGET_PC\fP)"
+.br
+.RI "Macro function\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_TargetIsLINUX\fP(checker)       (((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP) == \fBMLE_DWP_CHECK_TARGET_LINUX\fP)"
+.br
+.RI "Macro function\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_SetTargetToSGI\fP(checker)       ((checker)\->setFlags(\fBMLE_DWP_CHECK_TARGET_SGI\fP,\fBMLE_DWP_CHECK_TARGETMASK\fP))"
+.br
+.RI "Macro function\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_SetTargetToPC\fP(checker)       ((checker)\->setFlags(\fBMLE_DWP_CHECK_TARGET_PC\fP,\fBMLE_DWP_CHECK_TARGETMASK\fP))"
+.br
+.RI "Macro function\&. "
+.ti -1c
+.RI "#define \fBMleDwpChecker_SetTargetToLINUX\fP(checker)       ((checker)\->setFlags(\fBMLE_DWP_CHECK_TARGET_LINUX\fP,\fBMLE_DWP_CHECK_TARGETMASK\fP))"
+.br
+.RI "Macro function\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+Magic Lantern Digital Workprint Library API\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_DWP_CHECK_NOFLAGS   0x00000000"
+
+.PP
+Macro constant\&. Defines valid values for the m_flags member variable, 
+.SS "#define MLE_DWP_CHECK_TARGET_LINUX   0x00040000"
+
+.PP
+Macro constant\&. Reserved flag for mastering targets 
+.SS "#define MLE_DWP_CHECK_TARGET_PC   0x00020000"
+
+.PP
+Macro constant\&. Reserved flag for mastering targets 
+.SS "#define MLE_DWP_CHECK_TARGET_SGI   0x00010000"
+
+.PP
+Macro constant\&. Reserved flag for mastering targets\&. 
+.SS "#define MLE_DWP_CHECK_TARGETMASK   0x00ff0000"
+
+.PP
+Macro constant\&. Reserved flag for mastering targets\&. 
+.SS "#define MLE_DWP_CHECK_TOOLSMASK   0x0000ffff"
+
+.PP
+Macro constant\&. Reserved flag for tools and rehearsal player, 
+.SS "#define MleDwpChecker_SetTargetToLINUX(checker)       ((checker)\->setFlags(\fBMLE_DWP_CHECK_TARGET_LINUX\fP,\fBMLE_DWP_CHECK_TARGETMASK\fP))"
+
+.PP
+Macro function\&. Set the mastering target to the Linux platform\&. 
+.SS "#define MleDwpChecker_SetTargetToPC(checker)       ((checker)\->setFlags(\fBMLE_DWP_CHECK_TARGET_PC\fP,\fBMLE_DWP_CHECK_TARGETMASK\fP))"
+
+.PP
+Macro function\&. Set the mastering target to the PC platform\&. 
+.SS "#define MleDwpChecker_SetTargetToSGI(checker)       ((checker)\->setFlags(\fBMLE_DWP_CHECK_TARGET_SGI\fP,\fBMLE_DWP_CHECK_TARGETMASK\fP))"
+
+.PP
+Macro function\&. Set the mastering target to the SGI platform\&. 
+.SS "#define MleDwpChecker_TargetIsLINUX(checker)       (((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP) == \fBMLE_DWP_CHECK_TARGET_LINUX\fP)"
+
+.PP
+Macro function\&. Check if the mastering target is the Linux platform\&. 
+.SS "#define MleDwpChecker_TargetIsPC(checker)       (((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP) == \fBMLE_DWP_CHECK_TARGET_PC\fP)"
+
+.PP
+Macro function\&. Check if the mastering target is the PC platform\&. 
+.SS "#define MleDwpChecker_TargetIsSet(checker)       ((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP)"
+
+.PP
+Macro function\&. Check if the mastering target is set\&. 
+.SS "#define MleDwpChecker_TargetIsSGI(checker)       (((checker)\->getFlags() & \fBMLE_DWP_CHECK_TARGETMASK\fP) == \fBMLE_DWP_CHECK_TARGET_SGI\fP)"
+
+.PP
+Macro function\&. Check if the mastering target is the SGI platform\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

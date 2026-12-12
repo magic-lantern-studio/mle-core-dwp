@@ -1,0 +1,186 @@
+.TH "MleDwpFilename" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpFilename \- This is an object that specifies a filename\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpFilename\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpFilename\fP (void)"
+.br
+.RI "Default constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpFilename\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetName\fP (const char *name)"
+.br
+.RI "Set the name of the file\&. "
+.ti -1c
+.RI "const char * \fBgetName\fP (void) const"
+.br
+.RI "Get the name of the file\&. "
+.ti -1c
+.RI "void \fBsetPath\fP (const char *path)"
+.br
+.RI "Set the path of the file\&. "
+.ti -1c
+.RI "const char * \fBgetPath\fP (void) const"
+.br
+.RI "Get the path of the file\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "The name of the file\&. "
+.ti -1c
+.RI "char * \fBm_path\fP"
+.br
+.RI "The path of the file\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is an object that specifies a filename\&. 
+
+The name may be either relative or absolute\&. The path is always absolute\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpFilename::MleDwpFilename (void)"
+
+.PP
+Default constructor\&. 
+.SS "MleDwpFilename::~MleDwpFilename (void)"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "const char * MleDwpFilename::getName (void) const\fR [inline]\fP"
+
+.PP
+Get the name of the file\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a character array is returned identifying the name of the file\&. 
+.RE
+.PP
+
+.SS "const char * MleDwpFilename::getPath (void) const\fR [inline]\fP"
+
+.PP
+Get the path of the file\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a character array is returned identifying the path of the file\&. 
+.RE
+.PP
+
+.SS "void MleDwpFilename::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpFilename::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpFilename::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpFilename::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpFilename::setName (const char * name)"
+
+.PP
+Set the name of the file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIname\fP A pointer to a character array identifying the name of the file to set\&. 
+.RE
+.PP
+
+.SS "void MleDwpFilename::setPath (const char * path)"
+
+.PP
+Set the path of the file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIpath\fP A pointer to a character array identifying the path of the file to set\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "char* MleDwpFilename::m_name\fR [protected]\fP"
+
+.PP
+The name of the file\&. 
+.SS "char* MleDwpFilename::m_path\fR [protected]\fP"
+
+.PP
+The path of the file\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

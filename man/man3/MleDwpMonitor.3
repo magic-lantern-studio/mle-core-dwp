@@ -1,0 +1,123 @@
+.TH "MleDwpMonitor" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpMonitor \- A monitor base class used for managing Digital Workprint items\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpMonitor\&.h>\fP
+.PP
+Inherited by \fBMleDwpItem\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpNotifier\fP \fBm_notifier\fP"
+.br
+.RI "This is the class wide notifier used to register callbacks for events that happen to subclasses of the \fR\fBMleDwpMonitor\fP\fP class\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleDwpMonitor\fP ()"
+.br
+.RI "The destructor\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+A monitor base class used for managing Digital Workprint items\&. 
+
+This is a superclass that works with a notifier to allow notification on deletion and other actions\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpNotifier\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "virtual MleDwpMonitor::~MleDwpMonitor ()\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpMonitor::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpMonitor::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpMonitor::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpMonitor::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMleDwpNotifier\fP MleDwpMonitor::m_notifier\fR [static]\fP"
+
+.PP
+This is the class wide notifier used to register callbacks for events that happen to subclasses of the \fR\fBMleDwpMonitor\fP\fP class\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

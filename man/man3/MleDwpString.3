@@ -1,0 +1,218 @@
+.TH "MleDwpString" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpString \- This is the string datatype\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpString\&.h>\fP
+.PP
+Inherits \fBMleDwpDatatype\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual int \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Read the property values for the properties\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, \fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Write the property values for the properties\&. "
+.ti -1c
+.RI "virtual int \fBgetSize\fP (void) const"
+.br
+.RI "Get the size information for this data type\&. "
+.ti -1c
+.RI "virtual void \fBset\fP (\fBMleDwpDataUnion\fP *data, void *src) const"
+.br
+.RI "Copies the value pointed to by src into the property, allocating memory to do that if necessary\&. "
+.ti -1c
+.RI "virtual void \fBget\fP (\fBMleDwpDataUnion\fP *data, void *dst) const"
+.br
+.RI "Copies the value in the property to a memory area pointed to by dst\&. "
+.ti -1c
+.RI "virtual void \fBrelease\fP (\fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Deallocate memory set aside for reading the data type\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpDatatype\fP
+.in +1c
+.ti -1c
+.RI "virtual const char * \fBgetName\fP (void) const =0"
+.br
+.RI "Get the identity of the data type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpDatatypeType\fP type) const =0"
+.br
+.RI "Determine if specified type is of this type\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMleDwpDatatype\fP
+.in +1c
+.ti -1c
+.RI "static const \fBMleDwpDatatype\fP * \fBfindType\fP (const char *type)"
+.br
+.RI "Registry lookup for the specified type\&. "
+.ti -1c
+.RI "static void \fBdumpRegistry\fP (void)"
+.br
+.RI "Dump the \fBMleDwpDatatype\fP Dictionary for debugging purposes\&. "
+.in -1c
+
+Static Protected Attributes inherited from \fBMleDwpDatatype\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpDatatypeDict\fP \fBg_registry\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the string datatype\&. 
+
+It corresponds to a a char * property in actors, registered as a string, e\&.g\&.: 
+.PP
+.nf
+mlRegisterActorMember(MyActor,name,string);
+
+.fi
+.PP
+ The use of this datatype as a file reference property is highly discouraged\&. This can be a useful quick prototyping solution, but filenames rarely transfer well from one platform to another or even between two systems of the same type\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpDatatype\fP 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void MleDwpString::get (\fBMleDwpDataUnion\fP * data, void * dst) const\fR [virtual]\fP"
+
+.PP
+Copies the value in the property to a memory area pointed to by dst\&. 
+.PP
+Implements \fBMleDwpDatatype\fP\&.
+.SS "virtual int MleDwpString::getSize (void) const\fR [virtual]\fP"
+
+.PP
+Get the size information for this data type\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The number of bytes this data type requires during rehearsal is returned\&. 
+.RE
+.PP
+
+.PP
+Implements \fBMleDwpDatatype\fP\&.
+.SS "void MleDwpString::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpString::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpString::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpString::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpString::read (\fBMleDwpInput\fP * in, \fBMleDwpDataUnion\fP * data) const\fR [virtual]\fP"
+
+.PP
+Read the property values for the properties\&. A \fBMleDwpProperty\fP item in a workprint contains a name and then some data it doesn't know how to read by itself\&. This function will perform the i/o on that data\&. 
+.PP
+Implements \fBMleDwpDatatype\fP\&.
+.SS "virtual void MleDwpString::release (\fBMleDwpDataUnion\fP * data) const\fR [virtual]\fP"
+
+.PP
+Deallocate memory set aside for reading the data type\&. When a type is set or read, space may be allocated for the type data\&. If it is, a corresponding deallocator is needed\&. The base class function does nothing\&. 
+.PP
+Reimplemented from \fBMleDwpDatatype\fP\&.
+.SS "virtual void MleDwpString::set (\fBMleDwpDataUnion\fP * data, void * src) const\fR [virtual]\fP"
+
+.PP
+Copies the value pointed to by src into the property, allocating memory to do that if necessary\&. 
+.PP
+Implements \fBMleDwpDatatype\fP\&.
+.SS "virtual int MleDwpString::write (\fBMleDwpOutput\fP * out, \fBMleDwpDataUnion\fP * data) const\fR [virtual]\fP"
+
+.PP
+Write the property values for the properties\&. A \fBMleDwpProperty\fP item in a workprint contains a name and then some data it doesn't know how to write by itself\&. This function will perform the i/o on that data\&. 
+.PP
+Implements \fBMleDwpDatatype\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

@@ -1,0 +1,62 @@
+.TH "mle/DwpScalar.h" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/DwpScalar.h \- This file defines the scalar data type used by the Magic Lantern Digital Workprint Library API\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'math/scalar\&.h'\fP
+.br
+\fR#include 'mle/DwpDatatype\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleDwpScalar\fP"
+.br
+.RI "This is the datatype object for MlScalar\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBSET_FLOAT_FROM_SCALAR\fP(f,  src)"
+.br
+.ti -1c
+.RI "#define \fBSET_SCALAR_FROM_FLOAT\fP(dst,  f)"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file defines the scalar data type used by the Magic Lantern Digital Workprint Library API\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define SET_FLOAT_FROM_SCALAR(f, src)"
+\fBValue:\fP.PP
+.nf
+    if (mlScalarIsFloat()) { \\
+        (f) = *(float *)(src); \\
+    } else { \\
+        (f) = mlFixedToFloat(*(long *)(src)); \\
+    }
+.fi
+
+.SS "#define SET_SCALAR_FROM_FLOAT(dst, f)"
+\fBValue:\fP.PP
+.nf
+    if (mlScalarIsFloat()) { \\
+        *(float *)(dst) = (f); \\
+    } else { \\
+        *(long *)(dst) = mlFloatToFixed(f); \\
+    }
+.fi
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

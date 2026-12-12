@@ -1,0 +1,472 @@
+.TH "MleDwpDelegateForumMapping" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDelegateForumMapping \- This defines what type of delegate to create for an actor instance, and what type of forum it should go into\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDelegateForumMapping\&.h>\fP
+.PP
+Inherits \fBMleDwpItem\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDelegateForumMapping\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpDelegateForumMapping\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetDelegateClass\fP (const char *delegate)"
+.br
+.RI "Sets the delegate type (C++ class)\&. "
+.ti -1c
+.RI "const char * \fBgetDelegateClass\fP (void) const"
+.br
+.RI "Returns the delegate type (C++ class)\&. "
+.ti -1c
+.RI "void \fBsetForum\fP (const char *)"
+.br
+.RI "Sets the forum type (C++ class) that the delegate should go into\&. "
+.ti -1c
+.RI "const char * \fBgetForum\fP (void) const"
+.br
+.RI "Returns the forum type\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP (void)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpItem\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopy\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Either copy an item without its children, or copy a subtree\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopyWithoutDiscrim\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Does a full copy of an item, by turning off the discriminator\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetParent\fP (void) const"
+.br
+.RI "Get the parent of this workprint item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetAncestor\fP (\fBMleDwpType\fP type)"
+.br
+.RI "Get the first ancestor of the given type in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetFirstChild\fP (void) const"
+.br
+.RI "Get the first child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetLastChild\fP (void) const"
+.br
+.RI "Get the last child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetPrev\fP (void) const"
+.br
+.RI "Get the previous child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetNext\fP (void) const"
+.br
+.RI "Get the next child in the containership hierarchy\&. "
+.ti -1c
+.RI "void \fBsetDiscriminator\fP (\fBMleDwpDiscriminator\fP *discrim)"
+.br
+.RI "Set discrimination\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBgetDiscriminator\fP ()"
+.br
+.RI "Get the discriminator\&. "
+.ti -1c
+.RI "void \fBinsertChild\fP (\fBMleDwpItem\fP *child, \fBMleDwpItem\fP *beforeChild=NULL)"
+.br
+.RI "Insert a child workprint item\&. "
+.ti -1c
+.RI "void \fBremoveChild\fP (\fBMleDwpItem\fP *child)"
+.br
+.RI "Remove a child workprint item\&. "
+.ti -1c
+.RI "const char * \fBgetName\fP (void) const"
+.br
+.RI "Get the name of the workprint item\&. "
+.ti -1c
+.RI "void \fBsetName\fP (const char *name)"
+.br
+.RI "Set the name of the workprint item\&. "
+.ti -1c
+.RI "virtual const char * \fBgetTypeName\fP (void) const"
+.br
+.RI "Get the workprint type name\&. "
+.ti -1c
+.RI "virtual \fBMleDwpType\fP \fBgetTypeId\fP (void) const"
+.br
+.RI "Get the workprint type identifier\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (const char *type) const"
+.br
+.RI "Determine if the workprint item is of a specified type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpType\fP type) const"
+.br
+.RI "Determine if the workprint item is of the specified type\&. "
+.ti -1c
+.RI "void \fBaddTag\fP (const char *tag)"
+.br
+.RI "Add a tag\&. "
+.ti -1c
+.RI "void \fBremoveTag\fP (const char *tag)"
+.br
+.RI "Remove a tag\&. "
+.ti -1c
+.RI "int \fBhasTag\fP (const char *tag) const"
+.br
+.RI "Check if the workprint item has a specific tag\&. "
+.ti -1c
+.RI "int \fBhasAnyTag\fP (void) const"
+.br
+.RI "Check if the workprint item has any tags\&. "
+.ti -1c
+.RI "const char * \fBgetNthTag\fP (int n) const"
+.br
+.RI "Get the tag located in the specifed positiion\&. "
+.ti -1c
+.RI "void \fBnotify\fP (\fBMleDwpNotifierType\fP notifyType, void *key=NULL)"
+.br
+.RI "Notify register listeners of activity in the workprint item hierarchy\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, int writeChildren=1)"
+.br
+.RI "Write out the workprint item\&. "
+.ti -1c
+.RI "void \fBsetUserData\fP (void *u)"
+.br
+.RI "Set some user data\&. "
+.ti -1c
+.RI "void * \fBgetUserData\fP (void) const"
+.br
+.RI "Get the user data\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual int \fBreadContents\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read the contents of the workprint item\&. "
+.ti -1c
+.RI "virtual int \fBwriteContents\fP (\fBMleDwpOutput\fP *out)"
+.br
+.RI "Write the contents of the workprint item\&. "
+.in -1c
+
+Protected Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleDwpMonitor\fP ()"
+.br
+.RI "The destructor\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBm_forum\fP"
+.br
+.in -1c
+
+Protected Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_parent\fP"
+.br
+.RI "The parent of this item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_first\fP"
+.br
+.RI "The first sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_last\fP"
+.br
+.RI "The last sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_prev\fP"
+.br
+.RI "The previous sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_next\fP"
+.br
+.RI "The next sibling\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBm_discriminator\fP"
+.br
+.RI "The discriminator\&. "
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagFirst\fP"
+.br
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagLast\fP"
+.br
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "The name of the item\&. "
+.ti -1c
+.RI "void * \fBm_userData\fP"
+.br
+.RI "Associated user data\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBtypeId\fP (void)"
+.br
+.RI "A type identifier for generic workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Read in workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read all items from the specifed input stream\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (const char *filename)"
+.br
+.RI "Read all items from the specifed file\&. "
+.in -1c
+
+Static Public Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static MleDSOLoader \fBg_loader\fP"
+.br
+.RI "A DSO loader\&. "
+.in -1c
+
+Static Public Attributes inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpNotifier\fP \fBm_notifier\fP"
+.br
+.RI "This is the class wide notifier used to register callbacks for events that happen to subclasses of the \fR\fBMleDwpMonitor\fP\fP class\&. "
+.in -1c
+
+Static Protected Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static void \fBregisterType\fP (const char *name, \fBMleDwpItem\fP *(*func)(void))"
+.br
+.RI "Register the specified DWP item\&. "
+.in -1c
+
+Static Protected Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpStrKeyDict\fP \fBtypeRegistry\fP"
+.br
+.RI "Type registry to support reading files\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This defines what type of delegate to create for an actor instance, and what type of forum it should go into\&. 
+
+The information will be used to generate a \fBMleDwpDelegateBinding\fP, which must choose a forum instance of the specified forum type\&.
+.PP
+WORKPRINT SYNTAX
+.PP
+EXAMPLE Syntax: (DelegateForumMapping <type> <forum>)
+.PP
+<type> delegate class name (char *) <forum> forum name (char *)
+.PP
+Contained by: \fBMleDwpActorDef\fP, \fBMleDwpActorTemplate\fP Contains: none
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpDelegateBinding\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDelegateForumMapping::MleDwpDelegateForumMapping (void)"
+
+.PP
+The default constructor\&. 
+.SS "virtual MleDwpDelegateForumMapping::~MleDwpDelegateForumMapping ()\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "const char * MleDwpDelegateForumMapping::getDelegateClass (void) const\fR [inline]\fP"
+
+.PP
+Returns the delegate type (C++ class)\&. NULL is returned if the delegate type has not been set\&. The delegate type is also the item name ( for finding purposes)\&. 
+.SS "const char * MleDwpDelegateForumMapping::getForum (void) const"
+
+.PP
+Returns the forum type\&. NULL is returned if no forum is set\&. 
+.SS "void MleDwpDelegateForumMapping::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDelegateForumMapping::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDelegateForumMapping::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDelegateForumMapping::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpDelegateForumMapping::readContents (\fBMleDwpInput\fP * in)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Read the contents of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIThe\fP input object to read from\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If successful, \fB0\fP will be returned\&. If unsuccessful, then a nonzero value will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SS "void MleDwpDelegateForumMapping::setDelegateClass (const char * delegate)\fR [inline]\fP"
+
+.PP
+Sets the delegate type (C++ class)\&. The delegate type is also the item name (for finding purposes)\&. 
+.SS "void MleDwpDelegateForumMapping::setForum (const char *)"
+
+.PP
+Sets the forum type (C++ class) that the delegate should go into\&. 
+.SS "virtual int MleDwpDelegateForumMapping::writeContents (\fBMleDwpOutput\fP * out)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Write the contents of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIout\fP The output object to write to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If successful, \fB0\fP will be returned\&. If unsuccessful, then a nonzero value will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "char* MleDwpDelegateForumMapping::m_forum\fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

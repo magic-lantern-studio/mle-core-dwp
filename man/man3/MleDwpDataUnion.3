@@ -1,0 +1,151 @@
+.TH "MleDwpDataUnion" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDataUnion \- A data type container\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDataUnion\&.h>\fP
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "union \fBAnonType\fP"
+.br
+.RI "A union of anonymous data types\&. "
+.in -1c
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDataUnion\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpDataUnion\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetDatatype\fP (const \fBMleDwpDatatype\fP *datatype)"
+.br
+.RI "Sets the datatype for this data union\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBAnonType\fP \fBm_u\fP"
+.br
+.RI "The union of possible types of values\&. "
+.ti -1c
+.RI "const \fBMleDwpDatatype\fP * \fBm_datatype\fP"
+.br
+.RI "The associated datatype\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+A data type container\&. 
+
+This is an object that holds data\&. For convenience, it has a union that already defines some basic primitives\&. One of the union elements can be used for data that fits nicely within it\&.
+.PP
+The data union object is operated on by a \fBMleDwpDatatype\fP object\&. The datatype contains the knowledge of how to write the data union to output, read it from input, and transfer values to and from memory\&. In general, manipulation of a data union will take place using the datatype object\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpDatatype\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDataUnion::MleDwpDataUnion (void)"
+
+.PP
+The default constructor\&. 
+.SS "MleDwpDataUnion::~MleDwpDataUnion ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpDataUnion::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDataUnion::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDataUnion::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDataUnion::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpDataUnion::setDatatype (const \fBMleDwpDatatype\fP * datatype)"
+
+.PP
+Sets the datatype for this data union\&. If the datatype is the same as currently set, this function does nothing\&. If this is a new datatype, the old datatype will be called to release the previous value (e\&.g\&. deallocate memory) before the new datatype is set\&. 
+.SH "Member Data Documentation"
+.PP 
+.SS "const \fBMleDwpDatatype\fP* MleDwpDataUnion::m_datatype"
+
+.PP
+The associated datatype\&. 
+.SS "\fBAnonType\fP MleDwpDataUnion::m_u"
+
+.PP
+The union of possible types of values\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

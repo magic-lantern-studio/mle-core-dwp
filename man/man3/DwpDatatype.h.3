@@ -1,0 +1,117 @@
+.TH "mle/DwpDatatype.h" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/DwpDatatype.h \- This file defines the base data type used by the Magic Lantern Digital Workprint Library API\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mle/DwpStrKeyDict\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleDwpDatatypeDict\fP"
+.br
+.RI "This is the property datatype registry class\&. "
+.ti -1c
+.RI "class \fBMleDwpDatatype\fP"
+.br
+.RI "This is the workprint datatype base class\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_DWP_DATATYPE_HEADER\fP(C)"
+.br
+.RI "This macro should be included in every subclass definition\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_DATATYPE_SOURCE\fP(C,  N,  S)"
+.br
+.RI "This macro should be included in every subclass implementation\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_DATATYPE_ABSTRACT_HEADER\fP(C)"
+.br
+.RI "This macro should be used in place of MLE_DWP_DATATYPE_HEADER for abstract classes\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_DATATYPE_ABSTRACT_SOURCE\fP(C,  S)"
+.br
+.RI "This macro should be used in place of MLE_DWP_DATATYPE_SOURCE for abstract classes\&. "
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef \fBMleDwpDatatype\fP *(* \fBMleDwpDatatypeType\fP) (void)"
+.br
+.RI "An MleDwpDatatypeType is an identifier that belongs to a datatype class\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file defines the base data type used by the Magic Lantern Digital Workprint Library API\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_DWP_DATATYPE_ABSTRACT_HEADER(C)"
+\fBValue:\fP.PP
+.nf
+    public: \\
+        virtual const char *getName(void) const = 0; \\
+        virtual int isa(MleDwpDatatypeType type) const; \\
+        static MleDwpDatatype *typeId(void)
+.fi
+
+.PP
+This macro should be used in place of MLE_DWP_DATATYPE_HEADER for abstract classes\&. 
+.SS "#define MLE_DWP_DATATYPE_ABSTRACT_SOURCE(C, S)"
+\fBValue:\fP.PP
+.nf
+    MleDwpDatatype *C::typeId(void) { return NULL; } \\
+    int C::isa(MleDwpDatatypeType type) const { \\
+        if ( type == typeId ) return 1; \\
+        else return S::isa(type); \\
+    }
+.fi
+
+.PP
+This macro should be used in place of MLE_DWP_DATATYPE_SOURCE for abstract classes\&. 
+.SS "#define MLE_DWP_DATATYPE_HEADER(C)"
+\fBValue:\fP.PP
+.nf
+    public: \\
+        virtual const char *getName(void) const; \\
+        virtual int isa(MleDwpDatatypeType type) const; \\
+        static MleDwpDatatype *typeId(void); \\
+        static void initClass(void)
+.fi
+
+.PP
+This macro should be included in every subclass definition\&. It defines some member functions for identity and class registration\&. The single macro argument is the new class name\&. 
+.SS "#define MLE_DWP_DATATYPE_SOURCE(C, N, S)"
+\fBValue:\fP.PP
+.nf
+    MleDwpDatatype *C::typeId(void) { return new C; } \\
+    const char *C::getName(void) const { return N; } \\
+    int C::isa(MleDwpDatatypeType type) const { \\
+        if ( type == typeId ) return 1; \\
+        else return S::isa(type); \\
+    } \\
+    void C::initClass(void) { g_registry\&.set(N,new C); }
+.fi
+
+.PP
+This macro should be included in every subclass implementation\&. It implements some functions for identity and class registration\&. The arguments to the macro are the new class name, the data type name and the immediate superclass\&. 
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef \fBMleDwpDatatype\fP *(* MleDwpDatatypeType) (void)"
+
+.PP
+An MleDwpDatatypeType is an identifier that belongs to a datatype class\&. Its actual type (a function pointer) is an artifact of implementation and can be ignored\&. Normal usage is equality testing between two instances of MleDwpDatatypeType, or as an argument to isa()\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

@@ -1,0 +1,636 @@
+.TH "MleDwpInclude" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpInclude \- This defines a file inclusion\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpInclude\&.h>\fP
+.PP
+Inherits \fBMleDwpItem\fP\&.
+.SS "Public Types"
+
+.in +1c
+.ti -1c
+.RI "enum \fBEnabling\fP { \fBDEFAULT\fP, \fBWRITE_FILE\fP, \fBWRITE_NONE\fP, \fBWRITE_CURRENT\fP }"
+.br
+.RI "An enumeration specifying the mode to write\&. "
+.in -1c
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpInclude\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpInclude\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetPath\fP (const char *path)"
+.br
+.RI "Set the path\&. "
+.ti -1c
+.RI "const char * \fBgetPath\fP (void) const"
+.br
+.RI "Get the path\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopy\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Copy the workprint item\&. "
+.ti -1c
+.RI "void \fBsetInstanceWriteChildren\fP (\fBEnabling\fP flag)"
+.br
+.RI "Enable writing children on this instance\&. "
+.ti -1c
+.RI "\fBEnabling\fP \fBgetInstanceWriteChildren\fP (void) const"
+.br
+.RI "Get the mode for writing children on an instance\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, int writeChildren=1)"
+.br
+.RI "Write the contents of the workprint item\&. "
+.ti -1c
+.RI "virtual int \fBpopulate\fP (void)"
+.br
+.RI "Populate the subtree under us with the current data from the file\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP (void)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpItem\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopyWithoutDiscrim\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Does a full copy of an item, by turning off the discriminator\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetParent\fP (void) const"
+.br
+.RI "Get the parent of this workprint item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetAncestor\fP (\fBMleDwpType\fP type)"
+.br
+.RI "Get the first ancestor of the given type in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetFirstChild\fP (void) const"
+.br
+.RI "Get the first child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetLastChild\fP (void) const"
+.br
+.RI "Get the last child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetPrev\fP (void) const"
+.br
+.RI "Get the previous child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetNext\fP (void) const"
+.br
+.RI "Get the next child in the containership hierarchy\&. "
+.ti -1c
+.RI "void \fBsetDiscriminator\fP (\fBMleDwpDiscriminator\fP *discrim)"
+.br
+.RI "Set discrimination\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBgetDiscriminator\fP ()"
+.br
+.RI "Get the discriminator\&. "
+.ti -1c
+.RI "void \fBinsertChild\fP (\fBMleDwpItem\fP *child, \fBMleDwpItem\fP *beforeChild=NULL)"
+.br
+.RI "Insert a child workprint item\&. "
+.ti -1c
+.RI "void \fBremoveChild\fP (\fBMleDwpItem\fP *child)"
+.br
+.RI "Remove a child workprint item\&. "
+.ti -1c
+.RI "const char * \fBgetName\fP (void) const"
+.br
+.RI "Get the name of the workprint item\&. "
+.ti -1c
+.RI "void \fBsetName\fP (const char *name)"
+.br
+.RI "Set the name of the workprint item\&. "
+.ti -1c
+.RI "virtual const char * \fBgetTypeName\fP (void) const"
+.br
+.RI "Get the workprint type name\&. "
+.ti -1c
+.RI "virtual \fBMleDwpType\fP \fBgetTypeId\fP (void) const"
+.br
+.RI "Get the workprint type identifier\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (const char *type) const"
+.br
+.RI "Determine if the workprint item is of a specified type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpType\fP type) const"
+.br
+.RI "Determine if the workprint item is of the specified type\&. "
+.ti -1c
+.RI "void \fBaddTag\fP (const char *tag)"
+.br
+.RI "Add a tag\&. "
+.ti -1c
+.RI "void \fBremoveTag\fP (const char *tag)"
+.br
+.RI "Remove a tag\&. "
+.ti -1c
+.RI "int \fBhasTag\fP (const char *tag) const"
+.br
+.RI "Check if the workprint item has a specific tag\&. "
+.ti -1c
+.RI "int \fBhasAnyTag\fP (void) const"
+.br
+.RI "Check if the workprint item has any tags\&. "
+.ti -1c
+.RI "const char * \fBgetNthTag\fP (int n) const"
+.br
+.RI "Get the tag located in the specifed positiion\&. "
+.ti -1c
+.RI "void \fBnotify\fP (\fBMleDwpNotifierType\fP notifyType, void *key=NULL)"
+.br
+.RI "Notify register listeners of activity in the workprint item hierarchy\&. "
+.ti -1c
+.RI "void \fBsetUserData\fP (void *u)"
+.br
+.RI "Set some user data\&. "
+.ti -1c
+.RI "void * \fBgetUserData\fP (void) const"
+.br
+.RI "Get the user data\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBsetClassWriteChildren\fP (\fBEnabling\fP flag)"
+.br
+.RI "Enable writing children for all instances\&. "
+.ti -1c
+.RI "static \fBEnabling\fP \fBgetClassWriteChildren\fP (void)"
+.br
+.RI "Get the mode for writing children for all instances\&. "
+.in -1c
+
+Static Public Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBtypeId\fP (void)"
+.br
+.RI "A type identifier for generic workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Read in workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read all items from the specifed input stream\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (const char *filename)"
+.br
+.RI "Read all items from the specifed file\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual int \fBreadContents\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read the contents of the workprint item\&. "
+.in -1c
+
+Protected Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "virtual int \fBwriteContents\fP (\fBMleDwpOutput\fP *out)"
+.br
+.RI "Write the contents of the workprint item\&. "
+.in -1c
+
+Protected Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleDwpMonitor\fP ()"
+.br
+.RI "The destructor\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBm_path\fP"
+.br
+.RI "The name of the path for the Include file\&. "
+.ti -1c
+.RI "int \fBm_loadFailed\fP"
+.br
+.RI "Nonzero if the file could not be read, so there is nothing to write to it\&. "
+.ti -1c
+.RI "\fBEnabling\fP \fBm_localWriteEnable\fP"
+.br
+.RI "Flag indicating mode of local write policy\&. "
+.in -1c
+
+Protected Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_parent\fP"
+.br
+.RI "The parent of this item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_first\fP"
+.br
+.RI "The first sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_last\fP"
+.br
+.RI "The last sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_prev\fP"
+.br
+.RI "The previous sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_next\fP"
+.br
+.RI "The next sibling\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBm_discriminator\fP"
+.br
+.RI "The discriminator\&. "
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagFirst\fP"
+.br
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagLast\fP"
+.br
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "The name of the item\&. "
+.ti -1c
+.RI "void * \fBm_userData\fP"
+.br
+.RI "Associated user data\&. "
+.in -1c
+.SS "Static Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "static \fBEnabling\fP \fBg_globalWriteEnable\fP"
+.br
+.RI "Flag indicating mode of global write policy\&. "
+.in -1c
+
+Static Protected Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpStrKeyDict\fP \fBtypeRegistry\fP"
+.br
+.RI "Type registry to support reading files\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static MleDSOLoader \fBg_loader\fP"
+.br
+.RI "A DSO loader\&. "
+.in -1c
+
+Static Public Attributes inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpNotifier\fP \fBm_notifier\fP"
+.br
+.RI "This is the class wide notifier used to register callbacks for events that happen to subclasses of the \fR\fBMleDwpMonitor\fP\fP class\&. "
+.in -1c
+
+Static Protected Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static void \fBregisterType\fP (const char *name, \fBMleDwpItem\fP *(*func)(void))"
+.br
+.RI "Register the specified DWP item\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This defines a file inclusion\&. 
+
+A file inclusion is itself a workprint item and exists in the tree structure\&. At read time, the items in the included file are parented to the file item\&. At write time, the items under the file item are written out to the file specified\&. 
+.PP
+Note that the filename in the workprint can have some ambiguity\&. For example, if it contains 'foo\&.dwp', it could be read from a number of different places - the directory the application was run from, the directory the current workprint file is in, etc\&. The search policy of \fR\fBMleDwpInput::openFile()\fP\fP is used\&. 
+.PP
+The result of the search policy is a path, and that is kept with the file item but is not written into the workprint\&. The path may be specified by the application as well, to disambiguate the filename\&. On write, the path is used if it exists, else the filename is used as a path\&. 
+.PP
+.PP
+.nf
+* WORKPRINT SYNTAX
+* Syntax:    (Include filename)
+*            <filename>  file to include at this point (char *)
+*
+* Contained by: all
+* Contains:     none
+*
+* EXAMPLE
+* END
+* .fi
+.PP
+ 
+.PP
+The name field (\fBgetName()\fP, \fBsetName()\fP) is used to store the filename\&. 
+.SH "Member Enumeration Documentation"
+.PP 
+.SS "enum \fBMleDwpInclude::Enabling\fP"
+
+.PP
+An enumeration specifying the mode to write\&. 
+.PP
+\fBEnumerator\fP
+.in +1c
+.TP
+\fB\fIDEFAULT \fP\fP
+Write to the specified file if not overridden\&. 
+.TP
+\fB\fIWRITE_FILE \fP\fP
+Write to the specified file\&. 
+.TP
+\fB\fIWRITE_NONE \fP\fP
+Do not write children\&. 
+.TP
+\fB\fIWRITE_CURRENT \fP\fP
+Write to the current output as a container\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpInclude::MleDwpInclude (void)"
+
+.PP
+The default constructor\&. 
+.SS "MleDwpInclude::~MleDwpInclude ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual \fBMleDwpItem\fP * MleDwpInclude::copy (int copyChildren = \fR1\fP, \fBMleDwpItem\fP * parent = \fRNULL\fP)\fR [virtual]\fP"
+
+.PP
+Copy the workprint item\&. The default \fI\fBcopy()\fP\fP from \fR\fBMleDwpItem\fP\fP needs to be overridden because an Include item will generally have children\&. The way the base \fBcopy()\fP works, copying the item itself will bring in the children and then the children will be copied, resulting in duplicate children\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIcopyChildren\fP A flag indicating whether children of the workprint item should be copied\&. 
+.br
+\fIparent\fP A pointer to a parent workprint item in which to attach the copied workprint to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the copied workprint item is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SS "static \fBEnabling\fP MleDwpInclude::getClassWriteChildren (void)\fR [static]\fP"
+
+.PP
+Get the mode for writing children for all instances\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The mode for all instances is returned\&. 
+.RE
+.PP
+
+.SS "\fBEnabling\fP MleDwpInclude::getInstanceWriteChildren (void) const"
+
+.PP
+Get the mode for writing children on an instance\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The mode for a particular instance is returned\&. 
+.RE
+.PP
+
+.SS "const char * MleDwpInclude::getPath (void) const"
+
+.PP
+Get the path\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a character string representing the path is returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpInclude::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpInclude::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpInclude::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpInclude::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpInclude::populate (void)\fR [virtual]\fP"
+
+.PP
+Populate the subtree under us with the current data from the file\&. Current children are deleted if they exist, and the subtree is populated\&. This allows updating of included files, as well as populating an include subtree after constructing the include node\&.
+.PP
+\fBReturns\fP
+.RS 4
+\fBTRUE\fP is returned if the subtree is successfully populated\&. Otherwise \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpInclude::readContents (\fBMleDwpInput\fP * in)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Read the contents of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIin\fP A pointer to an workprint input object\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the contents are successfully read, then \fBTRUE\fP will be returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SS "static void MleDwpInclude::setClassWriteChildren (\fBEnabling\fP flag)\fR [static]\fP"
+
+.PP
+Enable writing children for all instances\&. These routines enable or disable writing child items into the file specified by the Include item\&. This controls writing children on a classwide basis\&. This value can be overridden by instances\&. 
+.SS "void MleDwpInclude::setInstanceWriteChildren (\fBEnabling\fP flag)"
+
+.PP
+Enable writing children on this instance\&. These routines enable or disable writing child items into the file specified by the Include item\&. It is sometimes not desired to propagate a write operation, for example, for in- memory transcription\&. This controls writing children on an instance basis\&. This overrides any class enabling unless \fBDEFAULT\fP is set\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIflag\fP A flag indicating the mode for writing children on an instance\&. 
+.RE
+.PP
+
+.SS "void MleDwpInclude::setPath (const char * path)"
+
+.PP
+Set the path\&. The path is a specific file specifier for this item\&. This is not the filename that is kept in the workprint, but an interpretation of that filename\&. The filename can have ambiguity as to which directory it refers to\&. That is why there is a policy in \fBMleDwpInput\fP as to how directories are searched to open new files\&. The path, if it exists, is used to disambiguate this directory\&. \fRmlFOpen()\fP is called directly on the path\&. 
+.PP
+The path is automatically set when this item is loaded from file\&. An application may also set the path to direct writing to a specific file\&. If the path is not set, the filename is used as the path\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIpath\fP A pointer to a character string representing the path to set\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpInclude::write (\fBMleDwpOutput\fP * out, int writeChildren = \fR1\fP)\fR [virtual]\fP"
+
+.PP
+Write the contents of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIout\fP A pointer to an workprint output object to write to\&. 
+.br
+\fIwriteChildren\fP A flag indicating whether to write the children also\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the contents are successfully written, then \fBTRUE\fP will be returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBEnabling\fP MleDwpInclude::g_globalWriteEnable\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+Flag indicating mode of global write policy\&. 
+.SS "int MleDwpInclude::m_loadFailed\fR [protected]\fP"
+
+.PP
+Nonzero if the file could not be read, so there is nothing to write to it\&. 
+.SS "\fBEnabling\fP MleDwpInclude::m_localWriteEnable\fR [protected]\fP"
+
+.PP
+Flag indicating mode of local write policy\&. 
+.SS "char* MleDwpInclude::m_path\fR [protected]\fP"
+
+.PP
+The name of the path for the Include file\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

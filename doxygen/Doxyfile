@@ -1,0 +1,46 @@
+# Doxygen configuration of the mle-core-dwp API pages. Run generate.sh, which
+# sets DWPLIB_SRC (the DigitalWorkprint/lib directory of a checkout of the
+# sources) and runs doxygen from the root of the gh-pages branch.
+
+PROJECT_NAME           = "mle-core-dwp"
+PROJECT_BRIEF          = "Magic Lantern Digital Workprint Library API"
+PROJECT_NUMBER         = 1.0.0
+
+# The headers that are installed: the common ones, and those of Linux.
+INPUT                  = doxygen/overview.md \
+                         $(DWPLIB_SRC)/common/include/mle \
+                         $(DWPLIB_SRC)/linux/include/mle
+STRIP_FROM_PATH        = . \
+                         $(DWPLIB_SRC)/common/include \
+                         $(DWPLIB_SRC)/linux/include
+USE_MDFILE_AS_MAINPAGE = doxygen/overview.md
+
+# Document everything that the headers declare, whether it has a comment or not.
+EXTRACT_ALL            = YES
+JAVADOC_AUTOBRIEF      = YES
+
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+# MLE_DEBUG: include what only a Debug build declares.
+PREDEFINED             = __linux__ \
+                         __cplusplus \
+                         MLE_DEBUG \
+                         ML_FIXED_POINT=0 \
+                         MLE_DWP_API=
+
+OUTPUT_DIRECTORY       = .
+GENERATE_HTML          = YES
+HTML_OUTPUT            = .
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+
+GENERATE_MAN           = YES
+MAN_OUTPUT             = man
+MAN_EXTENSION          = .3
+# A page for each function and member, such as "man mlLoadWorkprint".
+MAN_LINKS              = YES
+
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES

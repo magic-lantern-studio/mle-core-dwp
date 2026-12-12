@@ -1,0 +1,222 @@
+.TH "MleDwpTagDiscriminator" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpTagDiscriminator \- This is a discriminator that uses tags\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpTagDiscriminator\&.h>\fP
+.PP
+Inherits \fBMleDwpDiscriminator\fP\&.
+.PP
+Inherited by \fBMleDwpTagAllDiscriminator\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpTagDiscriminator\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpTagDiscriminator\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual \fBState\fP \fBdiscriminate\fP (const \fBMleDwpItem\fP *item)"
+.br
+.RI "This is the discrimination function\&. "
+.ti -1c
+.RI "void \fBaddTag\fP (const char *tag)"
+.br
+.RI "Adds a string tag to the discriminator\&. "
+.ti -1c
+.RI "void \fBremoveTag\fP (const char *tag)"
+.br
+.RI "Removes the string tag from the discriminator\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "short \fBgetEnabled\fP (void)"
+.br
+.RI "Check if the discriminator is enabled\&. "
+.ti -1c
+.RI "short \fBsetEnabled\fP (short flag)"
+.br
+.RI "Enable or disable discriminator, returning previous state\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagList\fP"
+.br
+.RI "The list of tags\&. "
+.in -1c
+
+Protected Attributes inherited from \fBMleDwpDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "short \fBm_enabled\fP"
+.br
+.RI "Flag indicating if this discriminator is enabled\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Public Types inherited from \fBMleDwpDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "enum \fBState\fP { \fBUSE\fP, \fBPHANTOM\fP, \fBSKIP\fP }"
+.br
+.RI "An enumeration specifying the state of discrimination\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is a discriminator that uses tags\&. 
+
+It operates under the following rules:  
+.PD 0
+.IP "1." 4
+
+.PP
+any of the tags set on the discriminator is set on an item, the discriminator will return USE\&. 
+.PD 0
+.IP "1." 4
+
+.PP
+an item has no tags, the discriminator will return USE\&. 
+.PD 0
+.IP "1." 4
+
+.PP
+an item has tags, but they match no tags on the discriminator, the discriminator will return skip\&. 
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpItem\fP, \fBMleDwpDiscriminator\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpTagDiscriminator::MleDwpTagDiscriminator (void)"
+
+.PP
+The default constructor\&. 
+.SS "virtual MleDwpTagDiscriminator::~MleDwpTagDiscriminator (void)\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpTagDiscriminator::addTag (const char * tag)"
+
+.PP
+Adds a string tag to the discriminator\&. 
+.SS "virtual \fBState\fP MleDwpTagDiscriminator::discriminate (const \fBMleDwpItem\fP * item)\fR [virtual]\fP"
+
+.PP
+This is the discrimination function\&. 
+.PP
+Reimplemented from \fBMleDwpDiscriminator\fP\&.
+.PP
+Reimplemented in \fBMleDwpTagAllDiscriminator\fP\&.
+.SS "void MleDwpTagDiscriminator::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpTagDiscriminator::operator delete[] (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpTagDiscriminator::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpTagDiscriminator::operator new[] (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpTagDiscriminator::removeTag (const char * tag)"
+
+.PP
+Removes the string tag from the discriminator\&. 
+.SH "Member Data Documentation"
+.PP 
+.SS "\fB_MleDwpTag\fP* MleDwpTagDiscriminator::m_tagList\fR [protected]\fP"
+
+.PP
+The list of tags\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

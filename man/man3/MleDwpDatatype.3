@@ -1,0 +1,237 @@
+.TH "MleDwpDatatype" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDatatype \- This is the workprint datatype base class\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDatatype\&.h>\fP
+.PP
+Inherited by \fBMleDwpArray\fP, \fBMleDwpEnum\fP, \fBMleDwpFloat\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpInt\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpScalar\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual const char * \fBgetName\fP (void) const =0"
+.br
+.RI "Get the identity of the data type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpDatatypeType\fP type) const =0"
+.br
+.RI "Determine if specified type is of this type\&. "
+.ti -1c
+.RI "virtual int \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpDataUnion\fP *data) const =0"
+.br
+.RI "Read the property values for the properties\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, \fBMleDwpDataUnion\fP *data) const =0"
+.br
+.RI "Write the property values for the properties\&. "
+.ti -1c
+.RI "virtual void \fBrelease\fP (\fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Deallocate memory set aside for reading the data type\&. "
+.ti -1c
+.RI "virtual int \fBgetSize\fP (void) const =0"
+.br
+.RI "Get the size information for this data type\&. "
+.ti -1c
+.RI "virtual void \fBset\fP (\fBMleDwpDataUnion\fP *data, void *src) const =0"
+.br
+.RI "Copies the value pointed to by src into the property, allocating memory to do that if necessary\&. "
+.ti -1c
+.RI "virtual void \fBget\fP (\fBMleDwpDataUnion\fP *data, void *dst) const =0"
+.br
+.RI "Copies the value in the property to a memory area pointed to by dst\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static const \fBMleDwpDatatype\fP * \fBfindType\fP (const char *type)"
+.br
+.RI "Registry lookup for the specified type\&. "
+.ti -1c
+.RI "static void \fBdumpRegistry\fP (void)"
+.br
+.RI "Dump the \fBMleDwpDatatype\fP Dictionary for debugging purposes\&. "
+.in -1c
+.SS "Static Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpDatatypeDict\fP \fBg_registry\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the workprint datatype base class\&. 
+
+This class contains the API to read, write, and transfer data of a particular type\&. For every different property type, there is a subclass of \fBMleDwpDatatype\fP and one instance of that subclass\&. The instance is obtained through the type registry and can then be used to operate on a property\&.
+.PP
+\fBMleDwpDatatype\fP has been modified not to operate on property values directly, but to work on a \fBMleDwpDataUnion\fP that the \fBMleDwpProperty\fP item includes to hold its data\&. This allows newly defined items to include the union object and to have it manipulated by the type objects\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpDataUnion\fP 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "static void MleDwpDatatype::dumpRegistry (void)\fR [static]\fP"
+
+.PP
+Dump the \fBMleDwpDatatype\fP Dictionary for debugging purposes\&. 
+.SS "static const \fBMleDwpDatatype\fP * MleDwpDatatype::findType (const char * type)\fR [static]\fP"
+
+.PP
+Registry lookup for the specified type\&. 
+.PP
+\fBReturns\fP
+.RS 4
+\fBfindType()\fP is a static member function that returns a type object given the name of the type\&. 
+.RE
+.PP
+
+.SS "virtual void MleDwpDatatype::get (\fBMleDwpDataUnion\fP * data, void * dst) const\fR [pure virtual]\fP"
+
+.PP
+Copies the value in the property to a memory area pointed to by dst\&. 
+.PP
+Implemented in \fBMleDwpArray\fP, \fBMleDwpEnum\fP, \fBMleDwpFloat\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpFloatArray\fP, \fBMleDwpInt\fP, \fBMleDwpIntArray\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpScalar\fP, \fBMleDwpScalarArray\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector3Array\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SS "virtual const char * MleDwpDatatype::getName (void) const\fR [pure virtual]\fP"
+
+.PP
+Get the identity of the data type\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The name of the datatype ('int', 'float', etc\&.) is returned\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpDatatype::getSize (void) const\fR [pure virtual]\fP"
+
+.PP
+Get the size information for this data type\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The number of bytes this data type requires during rehearsal is returned\&. 
+.RE
+.PP
+
+.PP
+Implemented in \fBMleDwpArray\fP, \fBMleDwpEnum\fP, \fBMleDwpFloat\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpInt\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpScalar\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SS "virtual int MleDwpDatatype::isa (\fBMleDwpDatatypeType\fP type) const\fR [pure virtual]\fP"
+
+.PP
+Determine if specified type is of this type\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP The specified type to test\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+Nonzero is returned if the instance is of the specified type\&. This includes subclasses of the type\&. 
+.RE
+.PP
+
+.SS "void MleDwpDatatype::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDatatype::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDatatype::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDatatype::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpDatatype::read (\fBMleDwpInput\fP * in, \fBMleDwpDataUnion\fP * data) const\fR [pure virtual]\fP"
+
+.PP
+Read the property values for the properties\&. A \fBMleDwpProperty\fP item in a workprint contains a name and then some data it doesn't know how to read by itself\&. This function will perform the i/o on that data\&. 
+.PP
+Implemented in \fBMleDwpArray\fP, \fBMleDwpEnum\fP, \fBMleDwpFloat\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpInt\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpScalar\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SS "virtual void MleDwpDatatype::release (\fBMleDwpDataUnion\fP * data) const\fR [virtual]\fP"
+
+.PP
+Deallocate memory set aside for reading the data type\&. When a type is set or read, space may be allocated for the type data\&. If it is, a corresponding deallocator is needed\&. The base class function does nothing\&. 
+.PP
+Reimplemented in \fBMleDwpArray\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SS "virtual void MleDwpDatatype::set (\fBMleDwpDataUnion\fP * data, void * src) const\fR [pure virtual]\fP"
+
+.PP
+Copies the value pointed to by src into the property, allocating memory to do that if necessary\&. 
+.PP
+Implemented in \fBMleDwpArray\fP, \fBMleDwpEnum\fP, \fBMleDwpFloat\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpFloatArray\fP, \fBMleDwpInt\fP, \fBMleDwpIntArray\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpScalar\fP, \fBMleDwpScalarArray\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector3Array\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SS "virtual int MleDwpDatatype::write (\fBMleDwpOutput\fP * out, \fBMleDwpDataUnion\fP * data) const\fR [pure virtual]\fP"
+
+.PP
+Write the property values for the properties\&. A \fBMleDwpProperty\fP item in a workprint contains a name and then some data it doesn't know how to write by itself\&. This function will perform the i/o on that data\&. 
+.PP
+Implemented in \fBMleDwpArray\fP, \fBMleDwpEnum\fP, \fBMleDwpFloat\fP, \fBMleDwpFloat3\fP, \fBMleDwpFloat4\fP, \fBMleDwpInt\fP, \fBMleDwpMatrix34\fP, \fBMleDwpRotation\fP, \fBMleDwpScalar\fP, \fBMleDwpString\fP, \fBMleDwpTransform\fP, \fBMleDwpVector2\fP, \fBMleDwpVector3\fP, \fBMleDwpVector4\fP, and \fBMleDwpVoidStar\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMleDwpDatatypeDict\fP MleDwpDatatype::g_registry\fR [static]\fP, \fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

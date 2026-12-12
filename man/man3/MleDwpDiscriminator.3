@@ -1,0 +1,208 @@
+.TH "MleDwpDiscriminator" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDiscriminator \- This class is used with the Magic Lantern Digital Workprint item to discrimate workprint traversal\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDiscriminator\&.h>\fP
+.PP
+Inherited by \fBMleDwpTagDiscriminator\fP\&.
+.SS "Public Types"
+
+.in +1c
+.ti -1c
+.RI "enum \fBState\fP { \fBUSE\fP, \fBPHANTOM\fP, \fBSKIP\fP }"
+.br
+.RI "An enumeration specifying the state of discrimination\&. "
+.in -1c
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fBState\fP \fBdiscriminate\fP (const \fBMleDwpItem\fP *item)"
+.br
+.RI "The evaluation function\&. "
+.ti -1c
+.RI "short \fBgetEnabled\fP (void)"
+.br
+.RI "Check if the discriminator is enabled\&. "
+.ti -1c
+.RI "short \fBsetEnabled\fP (short flag)"
+.br
+.RI "Enable or disable discriminator, returning previous state\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "short \fBm_enabled\fP"
+.br
+.RI "Flag indicating if this discriminator is enabled\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class is used with the Magic Lantern Digital Workprint item to discrimate workprint traversal\&. 
+
+This is the base class for an object that affects traversal of a workprint tree\&. A \fR\fBMleDwpDiscriminator\fP\fP may be installed by calling \fR\fBMleDwpItem::setDiscriminator()\fP\fP, which globally modifies the behavior of the \fR\fBMleDwpItem\fP\fP traversal calls \fIgetParent()\fP, \fIgetNext()\fP, \fIgetPrev()\fP, \fIgetFirstChild()\fP, and \fIgetLastChild()\fP\&. 
+.PP
+Discrimination has three states\&. The default value is \fBUSE\fP, which doesn't not affect traversal at all\&. \fBPHANTOM\fP means that all the children of the item are considered to be where the item is\&. This is useful for collapsing unwanted hierarchy, such as for file inclusion nodes\&. <>bSKIP means that the entire hierarchy at the item should be disregarded\&. 
+.PP
+A discriminator can be disabled, in which case, it should always return \fBUSE\fP\&. 
+.PP
+This base-class discriminator has a 'discriminate none' tag - always return \fBUSE\fP\&. 
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpItem\fP, \fBMleDwpTagDiscriminator\fP\&. 
+.RE
+.PP
+
+.SH "Member Enumeration Documentation"
+.PP 
+.SS "enum \fBMleDwpDiscriminator::State\fP"
+
+.PP
+An enumeration specifying the state of discrimination\&. 
+.PP
+\fBEnumerator\fP
+.in +1c
+.TP
+\fB\fIUSE \fP\fP
+The discriminator is in use\&. 
+.TP
+\fB\fIPHANTOM \fP\fP
+The discriminator is lurking\&. 
+.TP
+\fB\fISKIP \fP\fP
+The discriminator is being skipped\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDiscriminator::MleDwpDiscriminator (void)\fR [inline]\fP"
+
+.PP
+The default constructor\&. By default, the discriminator is enabled\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual \fBState\fP MleDwpDiscriminator::discriminate (const \fBMleDwpItem\fP * item)\fR [virtual]\fP"
+
+.PP
+The evaluation function\&. This is the key function for the discriminator\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIitem\fP A pointer to the workprint item being discriminated\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+State The state of the discrimination is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpTagAllDiscriminator\fP, and \fBMleDwpTagDiscriminator\fP\&.
+.SS "short MleDwpDiscriminator::getEnabled (void)\fR [inline]\fP"
+
+.PP
+Check if the discriminator is enabled\&. 
+.PP
+\fBReturns\fP
+.RS 4
+Indication of disciminator enabled state is returned\&. If the discriminator is enabled, \fBTRUE\fP will be returned, Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpDiscriminator::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDiscriminator::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDiscriminator::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDiscriminator::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "short MleDwpDiscriminator::setEnabled (short flag)\fR [inline]\fP"
+
+.PP
+Enable or disable discriminator, returning previous state\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIflag\fP The state to set the discriminator in\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The previous state is returned\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "short MleDwpDiscriminator::m_enabled\fR [protected]\fP"
+
+.PP
+Flag indicating if this discriminator is enabled\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

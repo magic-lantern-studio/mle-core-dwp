@@ -1,0 +1,525 @@
+.TH "MleDwpDSOFile" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDSOFile \- This is the item that identifies a DSO file that holds a Digital Workprint class\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDSOFile\&.h>\fP
+.PP
+Inherits \fBMleDwpItem\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDSOFile\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpDSOFile\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetDSOFile\fP (const char *dsofile)"
+.br
+.RI "Sets the name of the DSO file on the item\&. "
+.ti -1c
+.RI "const char * \fBgetDSOFile\fP (void) const"
+.br
+.RI "Retrieves the name of the DSO file for this item\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopy\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Create a copy of the DWP item\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP (void)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpItem\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopyWithoutDiscrim\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Does a full copy of an item, by turning off the discriminator\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetParent\fP (void) const"
+.br
+.RI "Get the parent of this workprint item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetAncestor\fP (\fBMleDwpType\fP type)"
+.br
+.RI "Get the first ancestor of the given type in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetFirstChild\fP (void) const"
+.br
+.RI "Get the first child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetLastChild\fP (void) const"
+.br
+.RI "Get the last child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetPrev\fP (void) const"
+.br
+.RI "Get the previous child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetNext\fP (void) const"
+.br
+.RI "Get the next child in the containership hierarchy\&. "
+.ti -1c
+.RI "void \fBsetDiscriminator\fP (\fBMleDwpDiscriminator\fP *discrim)"
+.br
+.RI "Set discrimination\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBgetDiscriminator\fP ()"
+.br
+.RI "Get the discriminator\&. "
+.ti -1c
+.RI "void \fBinsertChild\fP (\fBMleDwpItem\fP *child, \fBMleDwpItem\fP *beforeChild=NULL)"
+.br
+.RI "Insert a child workprint item\&. "
+.ti -1c
+.RI "void \fBremoveChild\fP (\fBMleDwpItem\fP *child)"
+.br
+.RI "Remove a child workprint item\&. "
+.ti -1c
+.RI "const char * \fBgetName\fP (void) const"
+.br
+.RI "Get the name of the workprint item\&. "
+.ti -1c
+.RI "void \fBsetName\fP (const char *name)"
+.br
+.RI "Set the name of the workprint item\&. "
+.ti -1c
+.RI "virtual const char * \fBgetTypeName\fP (void) const"
+.br
+.RI "Get the workprint type name\&. "
+.ti -1c
+.RI "virtual \fBMleDwpType\fP \fBgetTypeId\fP (void) const"
+.br
+.RI "Get the workprint type identifier\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (const char *type) const"
+.br
+.RI "Determine if the workprint item is of a specified type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpType\fP type) const"
+.br
+.RI "Determine if the workprint item is of the specified type\&. "
+.ti -1c
+.RI "void \fBaddTag\fP (const char *tag)"
+.br
+.RI "Add a tag\&. "
+.ti -1c
+.RI "void \fBremoveTag\fP (const char *tag)"
+.br
+.RI "Remove a tag\&. "
+.ti -1c
+.RI "int \fBhasTag\fP (const char *tag) const"
+.br
+.RI "Check if the workprint item has a specific tag\&. "
+.ti -1c
+.RI "int \fBhasAnyTag\fP (void) const"
+.br
+.RI "Check if the workprint item has any tags\&. "
+.ti -1c
+.RI "const char * \fBgetNthTag\fP (int n) const"
+.br
+.RI "Get the tag located in the specifed positiion\&. "
+.ti -1c
+.RI "void \fBnotify\fP (\fBMleDwpNotifierType\fP notifyType, void *key=NULL)"
+.br
+.RI "Notify register listeners of activity in the workprint item hierarchy\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, int writeChildren=1)"
+.br
+.RI "Write out the workprint item\&. "
+.ti -1c
+.RI "void \fBsetUserData\fP (void *u)"
+.br
+.RI "Set some user data\&. "
+.ti -1c
+.RI "void * \fBgetUserData\fP (void) const"
+.br
+.RI "Get the user data\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBsetLoadOnSet\fP (int flag)"
+.br
+.RI "Sets a class flag to load DSO files when they are set in the item\&. "
+.in -1c
+
+Static Public Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBtypeId\fP (void)"
+.br
+.RI "A type identifier for generic workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Read in workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read all items from the specifed input stream\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (const char *filename)"
+.br
+.RI "Read all items from the specifed file\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual int \fBreadContents\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read the contents of the Digital Workprint item\&. "
+.ti -1c
+.RI "virtual int \fBwriteContents\fP (\fBMleDwpOutput\fP *out)"
+.br
+.RI "Write the contents of the Digital Workprint item\&. "
+.ti -1c
+.RI "void \fBload\fP (void)"
+.br
+.RI "Load the DSO file\&. "
+.in -1c
+
+Protected Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleDwpMonitor\fP ()"
+.br
+.RI "The destructor\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpFilename\fP \fBm_dsofile\fP"
+.br
+.RI "The name of the DSO file\&. "
+.in -1c
+
+Protected Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_parent\fP"
+.br
+.RI "The parent of this item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_first\fP"
+.br
+.RI "The first sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_last\fP"
+.br
+.RI "The last sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_prev\fP"
+.br
+.RI "The previous sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_next\fP"
+.br
+.RI "The next sibling\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBm_discriminator\fP"
+.br
+.RI "The discriminator\&. "
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagFirst\fP"
+.br
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagLast\fP"
+.br
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "The name of the item\&. "
+.ti -1c
+.RI "void * \fBm_userData\fP"
+.br
+.RI "Associated user data\&. "
+.in -1c
+.SS "Static Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "static int \fBg_loadOnSet\fP"
+.br
+.RI "A flag indicating whether to load the DSO when the item is read\&. "
+.in -1c
+
+Static Protected Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpStrKeyDict\fP \fBtypeRegistry\fP"
+.br
+.RI "Type registry to support reading files\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Attributes inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static MleDSOLoader \fBg_loader\fP"
+.br
+.RI "A DSO loader\&. "
+.in -1c
+
+Static Public Attributes inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpNotifier\fP \fBm_notifier\fP"
+.br
+.RI "This is the class wide notifier used to register callbacks for events that happen to subclasses of the \fR\fBMleDwpMonitor\fP\fP class\&. "
+.in -1c
+
+Static Protected Member Functions inherited from \fBMleDwpItem\fP
+.in +1c
+.ti -1c
+.RI "static void \fBregisterType\fP (const char *name, \fBMleDwpItem\fP *(*func)(void))"
+.br
+.RI "Register the specified DWP item\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the item that identifies a DSO file that holds a Digital Workprint class\&. 
+
+
+.PP
+.nf
+* WORKPRINT SYNTAX
+* Syntax: (DSOFile <name>)
+*         <name> actor DSO file (char *)
+* 
+* Contained by: MleDwpActorDef
+* Contains: none
+* 
+* EXAMPLE
+* END
+* 
+.fi
+.PP
+ 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDSOFile::MleDwpDSOFile (void)"
+
+.PP
+The default constructor\&. 
+.SS "virtual MleDwpDSOFile::~MleDwpDSOFile (void)\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual \fBMleDwpItem\fP * MleDwpDSOFile::copy (int copyChildren = \fR1\fP, \fBMleDwpItem\fP * parent = \fRNULL\fP)\fR [virtual]\fP"
+
+.PP
+Create a copy of the DWP item\&. \fI\fBcopy()\fP\fP is an override of \fR\fBMleDwpItem::copy()\fP\fP, not any new interface\&. This item needs its own copy function because it can contain state that is not preserved across transcription (the mechanism used in the base class copy)\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIcopyChildren\fP A flag indicating whether to copy the children or not\&. By default, the children will be copied\&. 
+.br
+\fIparent\fP The parent item to attach the copy to\&. By default, no parent is specified (\fBNULL\fP)\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a copy of this DWP item is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SS "const char * MleDwpDSOFile::getDSOFile (void) const"
+
+.PP
+Retrieves the name of the DSO file for this item\&. 
+.PP
+\fBReturns\fP
+.RS 4
+\fBNULL\fP is returned if the DSO file has not been set\&. Otherwise the name of the DSO file will be returned a pointer to a character string\&. 
+.RE
+.PP
+
+.SS "void MleDwpDSOFile::load (void)\fR [protected]\fP"
+
+.PP
+Load the DSO file\&. 
+.SS "void MleDwpDSOFile::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDSOFile::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDSOFile::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDSOFile::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpDSOFile::readContents (\fBMleDwpInput\fP * in)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Read the contents of the Digital Workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIin\fP The object to read from\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the contents are successfully read, then \fB0\fP will be returned\&. Otherwise a nonzero value will be returned upon failure\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SS "void MleDwpDSOFile::setDSOFile (const char * dsofile)"
+
+.PP
+Sets the name of the DSO file on the item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIThe\fP name of the dynamically shared object\&. 
+.RE
+.PP
+
+.SS "static void MleDwpDSOFile::setLoadOnSet (int flag)\fR [static]\fP"
+
+.PP
+Sets a class flag to load DSO files when they are set in the item\&. This enables needed DSOs to be available when a workprint is read in\&. This is not set by default, i\&.e\&. DSOs are not loaded when the DSO file is specified\&. 
+.SS "virtual int MleDwpDSOFile::writeContents (\fBMleDwpOutput\fP * out)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Write the contents of the Digital Workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIin\fP The object to write to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the contents are successfully written, then \fB0\fP will be returned\&. Otherwise a nonzero value will be returned upon failure\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpItem\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "int MleDwpDSOFile::g_loadOnSet\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+A flag indicating whether to load the DSO when the item is read\&. 
+.SS "\fBMleDwpFilename\fP MleDwpDSOFile::m_dsofile\fR [protected]\fP"
+
+.PP
+The name of the DSO file\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

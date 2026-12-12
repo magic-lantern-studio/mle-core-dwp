@@ -1,0 +1,447 @@
+.TH "MleDwpInput" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpInput \- This is a generalized input object that is intended to abstract away the actual source of input - file, stream, memory buffer, etc\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpInput\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpInput\fP (int magicFlag=1)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpInput\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "int \fBopenFile\fP (const char *filename)"
+.br
+.RI "Set input source\&. "
+.ti -1c
+.RI "int \fBsetFilePointer\fP (FILE *fp)"
+.br
+.RI "Set input source\&. "
+.ti -1c
+.RI "int \fBsetBuffer\fP (const char *buffer)"
+.br
+.RI "Set input source\&. "
+.ti -1c
+.RI "void \fBsetMagic\fP (int magicFlag)"
+.br
+.RI "Set the magic number\&. "
+.ti -1c
+.RI "void \fBcloseFile\fP (void)"
+.br
+.RI "This closes the most recently opened file\&. "
+.ti -1c
+.RI "const char * \fBgetPath\fP (void) const"
+.br
+.RI "Get the path\&. "
+.ti -1c
+.RI "int \fBreadString\fP (char *s, int bufsize=\fBMLE_DWP_INPUT_BUFSIZE\fP)"
+.br
+.RI "Attempt to read a string from the input\&. "
+.ti -1c
+.RI "int \fBreadInt\fP (int *d)"
+.br
+.RI "Attempt to read an integer from the input\&. "
+.ti -1c
+.RI "int \fBreadFloat\fP (float *f)"
+.br
+.RI "Attempt to read a single precision floating-poing from the input\&. "
+.ti -1c
+.RI "int \fBreadChar\fP (char *c)"
+.br
+.RI "Attempt to read the next nonspace character\&. "
+.ti -1c
+.RI "int \fBreadLine\fP (char *s, int bufsize=\fBMLE_DWP_INPUT_BUFSIZE\fP)"
+.br
+.RI "Attempt to read and return all characters until the next carriage return is is encountered\&. "
+.ti -1c
+.RI "int \fBreadFilename\fP (\fBMleDwpFilename\fP *f)"
+.br
+.RI "\fI\fBreadFilename()\fP\fP is a special version of \fI\fBreadString()\fP\fP that will read a file specifier and write it into a special \fR\fBMleDwpFilename\fP\fP object \fIwith\fP the absolute path to the first existing file that it finds looking in the directory stack\&. "
+.ti -1c
+.RI "int \fBreadTable\fP (const \fBMleDwpInputTable\fP *table)"
+.br
+.RI "\fI\fBreadTable()\fP\fP is a convenience method to do multiple reads\&. "
+.ti -1c
+.RI "void \fBreportError\fP (const char *msg)"
+.br
+.RI "Error reporting\&. "
+.ti -1c
+.RI "int \fBgetErrorCount\fP (void) const"
+.br
+.RI "Get the number of errors that have been reported\&. "
+.ti -1c
+.RI "void \fBskip\fP (void)"
+.br
+.RI "Attempts to skip to the end of the workprint item\&. "
+.ti -1c
+.RI "int \fBgetNextByte\fP (void)"
+.br
+.RI "Raw buffer processing, read\&. "
+.ti -1c
+.RI "void \fBputBackByte\fP (int b)"
+.br
+.RI "Raw buffer processing, unread\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is a generalized input object that is intended to abstract away the actual source of input - file, stream, memory buffer, etc\&. 
+
+
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpOutput\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpInput::MleDwpInput (int magicFlag = \fR1\fP)"
+
+.PP
+A constructor\&. The argument to the constructor is a flag that specifies whether to look for the magic identifier at the beginning of the data stream that verifies the input type\&. A nonzero value means that the magic identifier will be required\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImagicFlag\fP Check for magic identifier\&. 
+.RE
+.PP
+
+.SS "MleDwpInput::~MleDwpInput ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpInput::closeFile (void)"
+
+.PP
+This closes the most recently opened file\&. Input will continue from the next most recently opened file, if one exists, or from an input buffer\&. 
+.SS "int MleDwpInput::getErrorCount (void) const\fR [inline]\fP"
+
+.PP
+Get the number of errors that have been reported\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The number of times \fI\fBreportError()\fP\fP has been called is returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::getNextByte (void)"
+
+.PP
+Raw buffer processing, read\&. The use of raw reads and unreads is discouraged but is available for special applications\&.
+.PP
+\fBReturns\fP
+.RS 4
+The next byte from the input is returned\&. 
+.RE
+.PP
+
+.SS "const char * MleDwpInput::getPath (void) const"
+
+.PP
+Get the path\&. \fI\fBgetPath()\fP\fP returns the path to the current file (if any) being read\&. The path is more specific than the filename used in the call to \fI\fBopenFile()\fP\fP because there is some directory ambiguity that is resolved\&. The memory for the string returned will be deallocated when \fI\fBcloseFile()\fP\fP is called for this file\&.
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a string representing the path is returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::openFile (const char * filename)"
+
+.PP
+Set input source\&. \fI\fBopenFile()\fP\fP opens a file given a filename\&. \fI\fBopenFile()\fP\fP may be called multiple times, which puts files on a file stack\&. Input comes from the file on the top of the stack\&. A search policy is imposed to find directories of filenames that are not complete path specifications\&. This policy is:  
+.PD 0
+.IP "1." 4
+
+.PP
+the filename is an absolute path, use it\&. 
+.PD 0
+.IP "1." 4
+
+.PP
+the directory of the current file, if any\&. 
+.PD 0
+.IP "1." 4
+
+.PP
+look in some well-known places, currently '\&./'  
+.PP
+All input setting routines return nonzero on an error\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIfilename\fP The name of the file to open\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the file is successfully opened, then \fBTRUE\fP is returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpInput::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpInput::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpInput::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpInput::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpInput::putBackByte (int b)"
+
+.PP
+Raw buffer processing, unread\&. The use of raw reads and unreads is discouraged but is available for special applications\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIb\fP The byte to put back into the input\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readChar (char * c)"
+
+.PP
+Attempt to read the next nonspace character\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIc\fP The char to read the value in to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the value is successfully read, then \fB0\fP is returned\&. Otherwise, nonzero will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readFilename (\fBMleDwpFilename\fP * f)"
+
+.PP
+\fI\fBreadFilename()\fP\fP is a special version of \fI\fBreadString()\fP\fP that will read a file specifier and write it into a special \fR\fBMleDwpFilename\fP\fP object \fIwith\fP the absolute path to the first existing file that it finds looking in the directory stack\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIf\fP The name of the file to read\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the file is successfully read, then \fB0\fP is returned\&. Otherwise, nonzero will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readFloat (float * f)"
+
+.PP
+Attempt to read a single precision floating-poing from the input\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIf\fP The float to read the value in to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the value is successfully read, then \fB0\fP is returned\&. Otherwise, nonzero will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readInt (int * d)"
+
+.PP
+Attempt to read an integer from the input\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fId\fP The integer to read the value in to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the value is successfully read, then \fB0\fP is returned\&. Otherwise, nonzero will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readLine (char * s, int bufsize = \fR\fBMLE_DWP_INPUT_BUFSIZE\fP\fP)"
+
+.PP
+Attempt to read and return all characters until the next carriage return is is encountered\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIs\fP The buffer to read the string in to\&. 
+.br
+\fIbufsize\fP The size of the buffer to read into\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the value is successfully read, then \fB0\fP is returned\&. Otherwise, nonzero will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readString (char * s, int bufsize = \fR\fBMLE_DWP_INPUT_BUFSIZE\fP\fP)"
+
+.PP
+Attempt to read a string from the input\&. \fI\fBreadString()\fP\fP does not allocate any space, but requires a pointer to a buffer to be passed in\&. \fI\fBreadString()\fP\fP takes a second optional argument that is the size of the buffer\&. By default, the buffer is assumed to be the input buffer size\&. \fI\fBreadString()\fP\fP will not read left or right parens\&. If reading parens is necessary, \fBreadChar()\fP must be used for this\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIs\fP The buffer to read the string in to\&. 
+.br
+\fIbufsize\fP The size of the buffer to read into\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the string is successfully read, then \fB0\fP is returned\&. Otherwise, nonzero will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::readTable (const \fBMleDwpInputTable\fP * table)"
+
+.PP
+\fI\fBreadTable()\fP\fP is a convenience method to do multiple reads\&. An array item containing the terminator \fRMleDwpEnd\fP is used\&. Each entry has a type enum and a pointer where data is to be placed\&. There is one additional feature, and that is that tokens may be recognized\&. If the entry is designated as a DwpToken type, the pointer is assumed to point to a character string that must match the string encountered in the input\&. 
+.PP
+For string input, the buffer supplied should be of at least \fRMLE_DWP_INPUT_BUFSIZE\fP long to avoid overrunning the buffer on bad input\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItable\fP The array of input item types to look for in the input\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+\fI\fBreadTable()\fP\fP returns nonzero if an error is encountered\&. 
+.RE
+.PP
+
+.SS "void MleDwpInput::reportError (const char * msg)"
+
+.PP
+Error reporting\&. \fI\fBreportError()\fP\fP prints its string argument with the line number the error occurred on with the offending line\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIstr\fP A message string to use to report the error with\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::setBuffer (const char * buffer)"
+
+.PP
+Set input source\&. \fI\fBsetBuffer()\fP\fP uses a null-terminated string for input\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIbuffer\fP A pointer to an input buffer\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the buffer is successfully set, then \fBTRUE\fP is returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpInput::setFilePointer (FILE * fp)"
+
+.PP
+Set input source\&. \fI\fBsetFilePointer()\fP\fP uses an existing opened stream for input\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIfp\fP A file pointer\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the file pointer is successfully set, then \fBTRUE\fP is returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpInput::setMagic (int magicFlag)"
+
+.PP
+Set the magic number\&. By default, a magic number will be read whenever a new input source is chosen\&. Sometimes it is convenient not to have the magic number\&. In this case, the read and test for it can be suppressed with this call\&. It can also be configured from the constructor\&. A nonzero value will require the magic number\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImagicFlag\fP A flag indicating whether to check for a magic number in the input\&. 
+.RE
+.PP
+
+.SS "void MleDwpInput::skip (void)"
+
+.PP
+Attempts to skip to the end of the workprint item\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

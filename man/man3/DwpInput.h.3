@@ -1,0 +1,80 @@
+.TH "mle/DwpInput.h" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/DwpInput.h \- This file defines the input object used by the Magic Lantern Digital Workprint Library API\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include <stdio\&.h>\fP
+.br
+\fR#include 'mle/Dwp\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fBMleDwpInputTable\fP"
+.br
+.RI "This is the element type for table driven input\&. "
+.ti -1c
+.RI "class \fBMleDwpInput\fP"
+.br
+.RI "This is a generalized input object that is intended to abstract away the actual source of input - file, stream, memory buffer, etc\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_DWP_INPUT_BUFSIZE\fP   1024"
+.br
+.RI "The default input buffer size\&. "
+.in -1c
+.SS "Enumerations"
+
+.in +1c
+.ti -1c
+.RI "enum \fBMleDwpInputType\fP { \fBMleDwpInputEnd\fP, \fBMleDwpInputToken\fP, \fBMleDwpInputInt\fP, \fBMleDwpInputFloat\fP, \fBMleDwpInputString\fP }"
+.br
+.RI "This is the enumeration for table driven input\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file defines the input object used by the Magic Lantern Digital Workprint Library API\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_DWP_INPUT_BUFSIZE   1024"
+
+.PP
+The default input buffer size\&. 
+.SH "Enumeration Type Documentation"
+.PP 
+.SS "enum \fBMleDwpInputType\fP"
+
+.PP
+This is the enumeration for table driven input\&. 
+.PP
+\fBEnumerator\fP
+.in +1c
+.TP
+\fB\fIMleDwpInputEnd \fP\fP
+End of input\&. 
+.TP
+\fB\fIMleDwpInputToken \fP\fP
+An input token\&. 
+.TP
+\fB\fIMleDwpInputInt \fP\fP
+An input of type int\&. 
+.TP
+\fB\fIMleDwpInputFloat \fP\fP
+An input of type float\&. 
+.TP
+\fB\fIMleDwpInputString \fP\fP
+An input of type string\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

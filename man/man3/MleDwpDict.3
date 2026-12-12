@@ -1,0 +1,299 @@
+.TH "MleDwpDict" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDict \- This is the Digital Workprint dictionary base class\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDict\&.h>\fP
+.PP
+Inherited by \fBMleDwpStrKeyDict\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDict\fP (int hashsize=\fBMLE_DWP_DICT_DEFHASHSIZE\fP)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpDict\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void * \fBfind\fP (const void *key) const"
+.br
+.RI "Finds the value associated with a specified dictionary key\&. "
+.ti -1c
+.RI "void \fBset\fP (const void *key, const void *value)"
+.br
+.RI "Associates a value with a key\&. "
+.ti -1c
+.RI "void \fBremove\fP (const void *key)"
+.br
+.RI "Removes the association of a key\&. "
+.ti -1c
+.RI "virtual void \fBdump\fP ()"
+.br
+.RI "Dump the contents of the dictionary\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fBMleDwpDictEntry\fP * \fBmakeEntry\fP (void)"
+.br
+.RI "Makes a new entry of the appropriate type\&. "
+.ti -1c
+.RI "virtual unsigned int \fBhash\fP (const void *key) const"
+.br
+.RI "Implements the integer hashing function for the dictionary\&. "
+.ti -1c
+.RI "virtual int \fBcompare\fP (const void *key0, const void *key1) const"
+.br
+.RI "Compares two keys for equality\&. "
+.ti -1c
+.RI "\fBMleDwpDictEntry\fP * \fBfindEntry\fP (const void *key) const"
+.br
+.RI "Find an entry in the dictionary\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "int \fBm_hashsize\fP"
+.br
+.RI "The size of the hash table\&. "
+.ti -1c
+.RI "\fBMleDwpDictEntry\fP ** \fBm_htable\fP"
+.br
+.RI "A pointer to the hash table\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleDwpDictIter\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the Digital Workprint dictionary base class\&. 
+
+There are both workprint dictionaries and player dictionaries\&. The workprint dictionary exists only on the workstation side of things, and doesn't do any pool allocation\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDict::MleDwpDict (int hashsize = \fR\fBMLE_DWP_DICT_DEFHASHSIZE\fP\fP)"
+
+.PP
+A constructor\&. By default, a dictionary is created with \fRMLE_DWP_DICT_DEFHASHSIZE\fP entries\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIhashsize\fP The hash table size\&. For best results, it should be about the number of items expected to go into the dictionary\&. 
+.RE
+.PP
+
+.SS "virtual MleDwpDict::~MleDwpDict ()\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual int MleDwpDict::compare (const void * key0, const void * key1) const\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Compares two keys for equality\&. The default compare function just does pointer equality\&. 
+.PP
+IMPORTANT NOTE: \fI\fBcompare()\fP\fP should return ZERO on a match, NONZERO on a mismatch, just as \fIstrcmp()\fP does\&. 
+.PP
+Subclasses can override this function to provide comparison on what the pointers point to, e\&.g\&. a string compare\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey0\fP A pointer to the first key to compare against\&. 
+.br
+\fIkey1\fP A pointer to the seconde key to compary against\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+\fB0\fP will be returned if key0 and key1 are equal\&. \fB1\fP will be returned if key0 is greater than key1\&. If key0 is less than key1, then \fB-1\fP will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpStrKeyDict\fP\&.
+.SS "virtual void MleDwpDict::dump ()\fR [virtual]\fP"
+
+.PP
+Dump the contents of the dictionary\&. 
+.PP
+Reimplemented in \fBMleDwpStrKeyDict\fP\&.
+.SS "void * MleDwpDict::find (const void * key) const"
+
+.PP
+Finds the value associated with a specified dictionary key\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP The key of the value to search for\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The value associated with the key argument is returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpDictEntry\fP * MleDwpDict::findEntry (const void * key) const\fR [protected]\fP"
+
+.PP
+Find an entry in the dictionary\&. This routine is for internal use only, and looks up an entry structure for the given key\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to a key for the entry to find\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the dictionary entry is returned\&. \fBNULL\fP will be returned if an entry is not found for the corresponding key\&. 
+.RE
+.PP
+
+.SS "virtual unsigned int MleDwpDict::hash (const void * key) const\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Implements the integer hashing function for the dictionary\&. The number returned will have modulo hashsize taken to get the hash value\&. By default, the hashing function is a very simple pointer to number conversion with low order bits removed\&. Subclasses can override this function to provide better functions, or functions that hash on what the pointers point to, e\&.g\&. a string hash\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to the key on which to perform the hash\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The hashed value is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpStrKeyDict\fP\&.
+.SS "virtual \fBMleDwpDictEntry\fP * MleDwpDict::makeEntry (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Makes a new entry of the appropriate type\&. Usually new entry types are subclassed to implement key or value copying that does allocation\&. This generally means a destructor is necessary to deallocate memory\&.
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a new dictionary entry is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpDatatypeDict\fP, and \fBMleDwpStrKeyDict\fP\&.
+.SS "void MleDwpDict::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDict::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDict::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDict::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpDict::remove (const void * key)"
+
+.PP
+Removes the association of a key\&. Subsequent calls to find with this key will return \fBNULL\fP\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to the key to use to remove the item from the dictionary\&. 
+.RE
+.PP
+
+.SS "void MleDwpDict::set (const void * key, const void * value)"
+
+.PP
+Associates a value with a key\&. This overrides any previous association\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to the key to use in the dictionary\&. 
+.br
+\fIvalue\fP A pointer to the value to set\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "friend class \fBMleDwpDictIter\fP\fR [friend]\fP"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "int MleDwpDict::m_hashsize\fR [protected]\fP"
+
+.PP
+The size of the hash table\&. 
+.SS "\fBMleDwpDictEntry\fP** MleDwpDict::m_htable\fR [protected]\fP"
+
+.PP
+A pointer to the hash table\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

@@ -1,0 +1,309 @@
+.TH "MleDwpChecker" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpChecker \- This class checks an in-memory workprint for problems\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpChecker\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpChecker\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "\fBMleDwpChecker\fP (\fBMleDwpItem\fP *top)"
+.br
+.RI "A constructor that specifies the root of the Digital Workprint that will be analyzed\&. "
+.ti -1c
+.RI "\fBMleDwpChecker\fP (const \fBMleDwpChecker\fP &other)"
+.br
+.RI "The copy constructor\&. "
+.ti -1c
+.RI "\fBMleDwpChecker\fP & \fBoperator=\fP (const \fBMleDwpChecker\fP &other)"
+.br
+.RI "The assignment operator\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpChecker\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBsetWorkprint\fP (\fBMleDwpItem\fP *top)"
+.br
+.RI "Set the root of the Digital Workprint that will be analyzed for errors\&. "
+.ti -1c
+.RI "virtual MlErr \fBcheck\fP (void)"
+.br
+.RI "Analyze the Digital Workprint for problems\&. "
+.ti -1c
+.RI "char * \fBgetErrorMsg\fP (void)"
+.br
+.ti -1c
+.RI "virtual unsigned int \fBgetFlags\fP (void)"
+.br
+.RI "Get conditional flags\&. "
+.ti -1c
+.RI "virtual void \fBsetFlags\fP (unsigned int value, unsigned int mask)"
+.br
+.RI "Set conditional flags\&. "
+.ti -1c
+.RI "virtual void \fBclearFlags\fP (unsigned int mask)"
+.br
+.RI "Clear conditional flags\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static MlBoolean \fBisTopLevelOnlyWpItem\fP (\fBMleDwpItem\fP *item)"
+.br
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual MlErr \fBactorsInGroups\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBactorsHaveActorDefs\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBactorSetTypeMatches\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBoneSetExists\fP (\fBMleDwpStage\fP *stage)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBstagesHaveASet\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBsetsHaveSetDefs\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBhasScenes\fP (void)"
+.br
+.ti -1c
+.RI "virtual MlErr \fBuniqueGroupNames\fP (void)"
+.br
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBcontainershipTest\fP (\fBMleDwpType\fP childType, \fBMleDwpType\fP ancestorType)"
+.br
+.RI "Tests that all objects of one type are contained within objects of another type (e\&.g\&., groups within scenes)\&. "
+.ti -1c
+.RI "virtual void \fBsetErrorMsg\fP (const char *s)"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class checks an in-memory workprint for problems\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpChecker::MleDwpChecker (void)"
+
+.PP
+The default constructor\&. 
+.SS "MleDwpChecker::MleDwpChecker (\fBMleDwpItem\fP * top)"
+
+.PP
+A constructor that specifies the root of the Digital Workprint that will be analyzed\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItop\fP A pointer to the root of the Digital Workprint\&. 
+.RE
+.PP
+
+.SS "MleDwpChecker::MleDwpChecker (const \fBMleDwpChecker\fP & other)"
+
+.PP
+The copy constructor\&. The copy has its own copy of the error message and checks the same Digital Workprint\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIother\fP The checker to copy\&. 
+.RE
+.PP
+
+.SS "virtual MleDwpChecker::~MleDwpChecker (void)\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual MlErr MleDwpChecker::actorSetTypeMatches (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "virtual MlErr MleDwpChecker::actorsHaveActorDefs (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "virtual MlErr MleDwpChecker::actorsInGroups (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "virtual MlErr MleDwpChecker::check (void)\fR [virtual]\fP"
+
+.PP
+Analyze the Digital Workprint for problems\&. 
+.PP
+\fBReturns\fP
+.RS 4
+An error code is returned\&. 
+.RE
+.PP
+
+.SS "virtual void MleDwpChecker::clearFlags (unsigned int mask)\fR [virtual]\fP"
+
+.PP
+Clear conditional flags\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImask\fP The bits in the flag to clear\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpChecker::containershipTest (\fBMleDwpType\fP childType, \fBMleDwpType\fP ancestorType)\fR [protected]\fP"
+
+.PP
+Tests that all objects of one type are contained within objects of another type (e\&.g\&., groups within scenes)\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIThe\fP child's Digital Workprint type to test for\&. 
+.br
+\fIThe\fP ancestor's Digital Workprint type to test against\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The first problem child found is returned\&. 
+.RE
+.PP
+
+.SS "char * MleDwpChecker::getErrorMsg (void)\fR [inline]\fP"
+
+.SS "virtual unsigned int MleDwpChecker::getFlags (void)\fR [virtual]\fP"
+
+.PP
+Get conditional flags\&. 
+.PP
+\fBReturns\fP
+.RS 4
+An unsigned integer containing the flag bits is returned\&. 
+.RE
+.PP
+
+.SS "virtual MlErr MleDwpChecker::hasScenes (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "static MlBoolean MleDwpChecker::isTopLevelOnlyWpItem (\fBMleDwpItem\fP * item)\fR [static]\fP"
+
+.SS "virtual MlErr MleDwpChecker::oneSetExists (\fBMleDwpStage\fP * stage)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "void MleDwpChecker::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpChecker::operator delete[] (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpChecker::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpChecker::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpChecker\fP & MleDwpChecker::operator= (const \fBMleDwpChecker\fP & other)"
+
+.PP
+The assignment operator\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIother\fP The checker to copy\&. 
+.RE
+.PP
+
+.SS "virtual void MleDwpChecker::setErrorMsg (const char * s)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "virtual void MleDwpChecker::setFlags (unsigned int value, unsigned int mask)\fR [virtual]\fP"
+
+.PP
+Set conditional flags\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIvalue\fP The value to set the flags to\&. 
+.br
+\fImask\fP The bits in the flag to set\&. 
+.RE
+.PP
+
+.SS "virtual MlErr MleDwpChecker::setsHaveSetDefs (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "void MleDwpChecker::setWorkprint (\fBMleDwpItem\fP * top)\fR [inline]\fP"
+
+.PP
+Set the root of the Digital Workprint that will be analyzed for errors\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItop\fP A pointer to the root of the Digital Workprint\&. 
+.RE
+.PP
+
+.SS "virtual MlErr MleDwpChecker::stagesHaveASet (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.SS "virtual MlErr MleDwpChecker::uniqueGroupNames (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

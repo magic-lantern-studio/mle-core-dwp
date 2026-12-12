@@ -1,0 +1,248 @@
+.TH "MleDwpTblMgr" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpTblMgr
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpTblMgr\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpTblMgr\fP (void)"
+.br
+.ti -1c
+.RI "virtual \fB~MleDwpTblMgr\fP (void)"
+.br
+.ti -1c
+.RI "MlBoolean \fBsetDiscriminators\fP (\fBMleDwpItem\fP *tree, char *tags)"
+.br
+.ti -1c
+.RI "MlBoolean \fBbuildIndexTables\fP (\fBMleDwpItem\fP *root)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetActorClassTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetDelegateClassTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetForumClassTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetActorPropTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetForumPropTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetForumTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetGroupClassTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetGroupInstanceTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetSceneClassTable\fP (void)"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP * \fBgetMediaRefTable\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetActorClassTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetDelegateClassTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetForumClassTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetActorPropTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetForumPropTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetForumTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetGroupClassTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetGroupInstanceTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetSceneClassTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBgetMediaRefTableSize\fP (void)"
+.br
+.ti -1c
+.RI "int \fBactorClassRuntimeName\fP (const char *actorClass)"
+.br
+.ti -1c
+.RI "int \fBdelegateClassRuntimeName\fP (const char *delegateClass)"
+.br
+.ti -1c
+.RI "int \fBforumClassRuntimeName\fP (const char *forumClass)"
+.br
+.ti -1c
+.RI "int \fBactorPropRuntimeName\fP (const char *actorClass, const char *propertyName)"
+.br
+.ti -1c
+.RI "int \fBforumPropRuntimeName\fP (const char *forumClass, const char *propertyName)"
+.br
+.ti -1c
+.RI "int \fBforumRuntimeName\fP (const char *forumName)"
+.br
+.ti -1c
+.RI "int \fBgroupClassRuntimeName\fP (const char *groupClass)"
+.br
+.ti -1c
+.RI "int \fBgroupInstanceRuntimeName\fP (const char *groupInstance)"
+.br
+.ti -1c
+.RI "int \fBsceneClassRuntimeName\fP (const char *sceneClass)"
+.br
+.ti -1c
+.RI "int \fBmediarefClassRuntimeName\fP (const char *mediarefClass)"
+.br
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_actorClassTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_delegateClassTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_forumClassTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_actorPropTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_forumPropTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_forumTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_groupClassTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_groupInstanceTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_sceneClassTable\fP"
+.br
+.ti -1c
+.RI "\fBTblMgrItems\fP \fBm_mediarefTable\fP"
+.br
+.in -1c
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpTblMgr::MleDwpTblMgr (void)"
+
+.SS "virtual MleDwpTblMgr::~MleDwpTblMgr (void)\fR [virtual]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "int MleDwpTblMgr::actorClassRuntimeName (const char * actorClass)"
+
+.SS "int MleDwpTblMgr::actorPropRuntimeName (const char * actorClass, const char * propertyName)"
+
+.SS "MlBoolean MleDwpTblMgr::buildIndexTables (\fBMleDwpItem\fP * root)"
+
+.SS "int MleDwpTblMgr::delegateClassRuntimeName (const char * delegateClass)"
+
+.SS "int MleDwpTblMgr::forumClassRuntimeName (const char * forumClass)"
+
+.SS "int MleDwpTblMgr::forumPropRuntimeName (const char * forumClass, const char * propertyName)"
+
+.SS "int MleDwpTblMgr::forumRuntimeName (const char * forumName)"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getActorClassTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getActorClassTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getActorPropTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getActorPropTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getDelegateClassTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getDelegateClassTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getForumClassTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getForumClassTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getForumPropTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getForumPropTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getForumTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getForumTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getGroupClassTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getGroupClassTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getGroupInstanceTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getGroupInstanceTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getMediaRefTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getMediaRefTableSize (void)\fR [inline]\fP"
+
+.SS "\fBTblMgrItems\fP * MleDwpTblMgr::getSceneClassTable (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::getSceneClassTableSize (void)\fR [inline]\fP"
+
+.SS "int MleDwpTblMgr::groupClassRuntimeName (const char * groupClass)"
+
+.SS "int MleDwpTblMgr::groupInstanceRuntimeName (const char * groupInstance)"
+
+.SS "int MleDwpTblMgr::mediarefClassRuntimeName (const char * mediarefClass)"
+
+.SS "int MleDwpTblMgr::sceneClassRuntimeName (const char * sceneClass)"
+
+.SS "MlBoolean MleDwpTblMgr::setDiscriminators (\fBMleDwpItem\fP * tree, char * tags)"
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_actorClassTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_actorPropTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_delegateClassTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_forumClassTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_forumPropTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_forumTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_groupClassTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_groupInstanceTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_mediarefTable\fR [protected]\fP"
+
+.SS "\fBTblMgrItems\fP MleDwpTblMgr::m_sceneClassTable\fR [protected]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

@@ -1,0 +1,141 @@
+.TH "mle/DwpItem.h" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+mle/DwpItem.h \- This file defines the digital workprint item used by the Magic Lantern Digital Workprint Library API\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+\fR#include 'mle/mlTypes\&.h'\fP
+.br
+\fR#include 'mle/MleDsoLoader\&.h'\fP
+.br
+\fR#include 'mle/Dwp\&.h'\fP
+.br
+\fR#include 'mle/DwpMonitor\&.h'\fP
+.br
+\fR#include 'mle/DwpStrKeyDict\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleDwpItem\fP"
+.br
+.RI "The base class for all workprint items\&. "
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBMLE_DWP_HEADER\fP(C)"
+.br
+.RI "This macro should be included in every subclass definition\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_SOURCE\fP(C,  S)"
+.br
+.RI "This macro should be included in every subclass implementation\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_ABSTRACT_HEADER\fP(C)"
+.br
+.RI "This macro should be used in place of MLE_DWP_HEADER for abstract classes\&. "
+.ti -1c
+.RI "#define \fBMLE_DWP_ABSTRACT_SOURCE\fP(C,  S)"
+.br
+.RI "This macro should be used in place of MLE_DWP_SOURCE for abstract classes\&. "
+.in -1c
+.SS "Typedefs"
+
+.in +1c
+.ti -1c
+.RI "typedef \fBMleDwpItem\fP *(* \fBMleDwpType\fP) (void)"
+.br
+.RI "This typedef defines a \fRMleDwpType\fP\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This file defines the digital workprint item used by the Magic Lantern Digital Workprint Library API\&. 
+
+
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define MLE_DWP_ABSTRACT_HEADER(C)"
+\fBValue:\fP.PP
+.nf
+    public: \\
+        virtual const char *getTypeName(void) const = 0; \\
+        virtual MleDwpType getTypeId(void) const = 0; \\
+        virtual int isa(const char *type) const; \\
+        virtual int isa(MleDwpType type) const; \\
+        static MleDwpItem *typeId(void); \\
+        static void initClass(void)
+.fi
+
+.PP
+This macro should be used in place of MLE_DWP_HEADER for abstract classes\&. 
+.SS "#define MLE_DWP_ABSTRACT_SOURCE(C, S)"
+\fBValue:\fP.PP
+.nf
+    MleDwpItem *C::typeId(void) { return NULL; } \\
+    extern "C" int strcmp(const char *,const char *); \\
+    int C::isa(const char *type) const { \\
+        if ( !strcmp(type,#C) ) return 1; \\
+        else return S::isa(type); \\
+    } \\
+    int C::isa(MleDwpType type) const { \\
+        if ( type == typeId ) return 1; \\
+        else return S::isa(type); \\
+    } \\
+    void C::initClass(void) { \\
+    }
+.fi
+
+.PP
+This macro should be used in place of MLE_DWP_SOURCE for abstract classes\&. 
+.SS "#define MLE_DWP_HEADER(C)"
+\fBValue:\fP.PP
+.nf
+    public: \\
+        virtual const char *getTypeName(void) const; \\
+        virtual MleDwpType getTypeId(void) const; \\
+        virtual int isa(const char *type) const; \\
+        virtual int isa(MleDwpType type) const; \\
+        static MleDwpItem *typeId(void); \\
+        static void initClass(void)
+.fi
+
+.PP
+This macro should be included in every subclass definition\&. It defines some member functions for identity and class registration\&. The single macro argument is the new class name\&. 
+.SS "#define MLE_DWP_SOURCE(C, S)"
+\fBValue:\fP.PP
+.nf
+    const char *C::getTypeName(void) const { return #C; } \\
+    MleDwpType C::getTypeId(void) const { return typeId; } \\
+    MleDwpItem *C::typeId(void) { return new C; } \\
+    extern "C" int strcmp(const char *,const char *); \\
+    int C::isa(const char *type) const { \\
+        if ( !strcmp(type,#C) ) return 1; \\
+        else return S::isa(type); \\
+    } \\
+    int C::isa(MleDwpType type) const { \\
+        if ( type == typeId ) return 1; \\
+        else return S::isa(type); \\
+    } \\
+    void C::initClass(void) { \\
+        MleDwpItem::registerType(#C,typeId); \\
+    }
+.fi
+
+.PP
+This macro should be included in every subclass implementation\&. It implements some functions for identity and class registration\&. The arguments to the macro are the new class name and the immediate superclass\&. 
+.SH "Typedef Documentation"
+.PP 
+.SS "typedef \fBMleDwpItem\fP *(* MleDwpType) (void)"
+
+.PP
+This typedef defines a \fRMleDwpType\fP\&. There is a unique typeId static member variable on each item class\&. This can be used to do faster type checks than with the type name, which requires string manipulation\&. The typedef is to a function pointer because typeId is really the instance creation function pointer\&. This allows the linker to set up the unique namespace for us\&. 
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

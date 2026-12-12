@@ -1,0 +1,847 @@
+.TH "MleDwpItem" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpItem \- The base class for all workprint items\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpItem\&.h>\fP
+.PP
+Inherits \fBMleDwpMonitor\fP\&.
+.PP
+Inherited by \fBMleDwpActor\fP, \fBMleDwpActorDef\fP, \fBMleDwpActorSet\fP, \fBMleDwpActorTemplate\fP, \fBMleDwpBoot\fP, \fBMleDwpCast\fP, \fBMleDwpCastRef\fP, \fBMleDwpContainer\fP, \fBMleDwpConverter\fP, \fBMleDwpDSOFile\fP, \fBMleDwpDelegateAttachment\fP, \fBMleDwpDelegateBinding\fP, \fBMleDwpDelegateDef\fP, \fBMleDwpDelegateForumMapping\fP, \fBMleDwpEnumDef\fP, \fBMleDwpFile\fP, \fBMleDwpFiletype\fP, \fBMleDwpForum\fP, \fBMleDwpForumDef\fP, \fBMleDwpGroup\fP, \fBMleDwpGroupRef\fP, \fBMleDwpHeaderFile\fP, \fBMleDwpInclude\fP, \fBMleDwpLimits\fP, \fBMleDwpMedia\fP, \fBMleDwpMediaRef\fP, \fBMleDwpMediaRefClass\fP, \fBMleDwpMediaRefSource\fP, \fBMleDwpMediaRefTarget\fP, \fBMleDwpPackage\fP, \fBMleDwpProperty\fP, \fBMleDwpPropertyDef\fP, \fBMleDwpRoleAttachment\fP, \fBMleDwpRoleBinding\fP, \fBMleDwpRoleDef\fP, \fBMleDwpRoleSetMapping\fP, \fBMleDwpScene\fP, \fBMleDwpSet\fP, \fBMleDwpSetDef\fP, \fBMleDwpSourceFile\fP, \fBMleDwpStage\fP, \fBMleDwpStageDef\fP, and \fBMleDwpUnknown\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP (void)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpItem\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopy\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Either copy an item without its children, or copy a subtree\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBcopyWithoutDiscrim\fP (int copyChildren=1, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Does a full copy of an item, by turning off the discriminator\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetParent\fP (void) const"
+.br
+.RI "Get the parent of this workprint item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetAncestor\fP (\fBMleDwpType\fP type)"
+.br
+.RI "Get the first ancestor of the given type in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetFirstChild\fP (void) const"
+.br
+.RI "Get the first child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetLastChild\fP (void) const"
+.br
+.RI "Get the last child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetPrev\fP (void) const"
+.br
+.RI "Get the previous child in the containership hierarchy\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetNext\fP (void) const"
+.br
+.RI "Get the next child in the containership hierarchy\&. "
+.ti -1c
+.RI "void \fBsetDiscriminator\fP (\fBMleDwpDiscriminator\fP *discrim)"
+.br
+.RI "Set discrimination\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBgetDiscriminator\fP ()"
+.br
+.RI "Get the discriminator\&. "
+.ti -1c
+.RI "void \fBinsertChild\fP (\fBMleDwpItem\fP *child, \fBMleDwpItem\fP *beforeChild=NULL)"
+.br
+.RI "Insert a child workprint item\&. "
+.ti -1c
+.RI "void \fBremoveChild\fP (\fBMleDwpItem\fP *child)"
+.br
+.RI "Remove a child workprint item\&. "
+.ti -1c
+.RI "const char * \fBgetName\fP (void) const"
+.br
+.RI "Get the name of the workprint item\&. "
+.ti -1c
+.RI "void \fBsetName\fP (const char *name)"
+.br
+.RI "Set the name of the workprint item\&. "
+.ti -1c
+.RI "virtual const char * \fBgetTypeName\fP (void) const"
+.br
+.RI "Get the workprint type name\&. "
+.ti -1c
+.RI "virtual \fBMleDwpType\fP \fBgetTypeId\fP (void) const"
+.br
+.RI "Get the workprint type identifier\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (const char *type) const"
+.br
+.RI "Determine if the workprint item is of a specified type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpType\fP type) const"
+.br
+.RI "Determine if the workprint item is of the specified type\&. "
+.ti -1c
+.RI "void \fBaddTag\fP (const char *tag)"
+.br
+.RI "Add a tag\&. "
+.ti -1c
+.RI "void \fBremoveTag\fP (const char *tag)"
+.br
+.RI "Remove a tag\&. "
+.ti -1c
+.RI "int \fBhasTag\fP (const char *tag) const"
+.br
+.RI "Check if the workprint item has a specific tag\&. "
+.ti -1c
+.RI "int \fBhasAnyTag\fP (void) const"
+.br
+.RI "Check if the workprint item has any tags\&. "
+.ti -1c
+.RI "const char * \fBgetNthTag\fP (int n) const"
+.br
+.RI "Get the tag located in the specifed positiion\&. "
+.ti -1c
+.RI "void \fBnotify\fP (\fBMleDwpNotifierType\fP notifyType, void *key=NULL)"
+.br
+.RI "Notify register listeners of activity in the workprint item hierarchy\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, int writeChildren=1)"
+.br
+.RI "Write out the workprint item\&. "
+.ti -1c
+.RI "void \fBsetUserData\fP (void *u)"
+.br
+.RI "Set some user data\&. "
+.ti -1c
+.RI "void * \fBgetUserData\fP (void) const"
+.br
+.RI "Get the user data\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBtypeId\fP (void)"
+.br
+.RI "A type identifier for generic workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpItem\fP *parent=NULL)"
+.br
+.RI "Read in workprint items\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read all items from the specifed input stream\&. "
+.ti -1c
+.RI "static \fBMleDwpItem\fP * \fBreadAll\fP (const char *filename)"
+.br
+.RI "Read all items from the specifed file\&. "
+.in -1c
+.SS "Static Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "static MleDSOLoader \fBg_loader\fP"
+.br
+.RI "A DSO loader\&. "
+.in -1c
+
+Static Public Attributes inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpNotifier\fP \fBm_notifier\fP"
+.br
+.RI "This is the class wide notifier used to register callbacks for events that happen to subclasses of the \fR\fBMleDwpMonitor\fP\fP class\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual int \fBreadContents\fP (\fBMleDwpInput\fP *in)"
+.br
+.RI "Read the contents of the workprint item\&. "
+.ti -1c
+.RI "virtual int \fBwriteContents\fP (\fBMleDwpOutput\fP *out)"
+.br
+.RI "Write the contents of the workprint item\&. "
+.in -1c
+
+Protected Member Functions inherited from \fBMleDwpMonitor\fP
+.in +1c
+.ti -1c
+.RI "virtual \fB~MleDwpMonitor\fP ()"
+.br
+.RI "The destructor\&. "
+.in -1c
+.SS "Static Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static void \fBregisterType\fP (const char *name, \fBMleDwpItem\fP *(*func)(void))"
+.br
+.RI "Register the specified DWP item\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_parent\fP"
+.br
+.RI "The parent of this item\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_first\fP"
+.br
+.RI "The first sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_last\fP"
+.br
+.RI "The last sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_prev\fP"
+.br
+.RI "The previous sibling\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBm_next\fP"
+.br
+.RI "The next sibling\&. "
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP * \fBm_discriminator\fP"
+.br
+.RI "The discriminator\&. "
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagFirst\fP"
+.br
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagLast\fP"
+.br
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "The name of the item\&. "
+.ti -1c
+.RI "void * \fBm_userData\fP"
+.br
+.RI "Associated user data\&. "
+.in -1c
+.SS "Static Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpStrKeyDict\fP \fBtypeRegistry\fP"
+.br
+.RI "Type registry to support reading files\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+The base class for all workprint items\&. 
+
+This is the base class for all workprint items, which are objects in the workprint\&. New workprint items should be subclassed from \fR\fBMleDwpItem\fP\fP and override the virtual \fI\fBreadContents()\fP\fP and \fI\fBwriteContents()\fP\fP member functions (if they are anything more than pure containers) to transcribe themselves in and out correctly\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpItem::MleDwpItem (void)"
+
+.PP
+A constructor\&. Subclasses of \fR\fBMleDwpItem\fP\fP should have either no constructor or a constructor that takes no arguments in order for the macros defined below to work properly in providing a creation function for the type registry\&. 
+.SS "virtual MleDwpItem::~MleDwpItem (void)\fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpItem::addTag (const char * tag)"
+
+.PP
+Add a tag\&. This functionality is a very simple mechanism to associate strings with items\&. It should not be used to store large numbers of strings\&. The intent is to have discriminators that use tags\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItag\fP A pointer to a character string representing a tag\&. 
+.RE
+.PP
+
+.SS "virtual \fBMleDwpItem\fP * MleDwpItem::copy (int copyChildren = \fR1\fP, \fBMleDwpItem\fP * parent = \fRNULL\fP)\fR [virtual]\fP"
+
+.PP
+Either copy an item without its children, or copy a subtree\&. In the base class, this capability is implemented by using transcription which gives inherited functionality for free\&. The copy can optionally be placed under a parent item\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIcopyChildren\fP A flag indicating whether to copy the subtree\&. By default, it is set to copy the children\&. 
+.br
+\fIparent\fP A pointer to the parent in which to place the copy\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the copy of the workprint item is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpContainer\fP, \fBMleDwpDSOFile\fP, \fBMleDwpInclude\fP, and \fBMleDwpMedia\fP\&.
+.SS "virtual \fBMleDwpItem\fP * MleDwpItem::copyWithoutDiscrim (int copyChildren = \fR1\fP, \fBMleDwpItem\fP * parent = \fRNULL\fP)\fR [virtual]\fP"
+
+.PP
+Does a full copy of an item, by turning off the discriminator\&. Without doing this, (if you call dwpItem->\fBcopy()\fP directly), child objs that don't match discrim won't be copied\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIcopyChildren\fP A flag indicating whether to copy the subtree\&. By default, it is set to copy the children\&. 
+.br
+\fIparent\fP A pointer to the parent in which to place the copy\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the copy of the workprint item is returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpItem::getAncestor (\fBMleDwpType\fP type)"
+
+.PP
+Get the first ancestor of the given type in the containership hierarchy\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP The type of workprint item to retrieve\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The first ancestor of the specified type is returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpDiscriminator\fP * MleDwpItem::getDiscriminator ()"
+
+.PP
+Get the discriminator\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the discriminator is returned\&. \fBNULL\fP will be returned if one does not exist\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpItem::getFirstChild (void) const"
+
+.PP
+Get the first child in the containership hierarchy\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the first child is returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpItem::getLastChild (void) const"
+
+.PP
+Get the last child in the containership hierarchy\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the last child is returned\&. 
+.RE
+.PP
+
+.SS "const char * MleDwpItem::getName (void) const"
+
+.PP
+Get the name of the workprint item\&. Subclasses must redefine this method to test against their subclass specific workprint item type identifier\&. The \fBMLE_DWP_*\fP macros below do this automatically\&.
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a character string representing the name of the workprint is returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpItem::getNext (void) const"
+
+.PP
+Get the next child in the containership hierarchy\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the next child is returned\&. 
+.RE
+.PP
+
+.SS "const char * MleDwpItem::getNthTag (int n) const"
+
+.PP
+Get the tag located in the specifed positiion\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIn\fP The index of the tag to retrieve\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the character string representing the nth tag is returned\&. \fBNULL\fP will be returned if the nth tag does not exist\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpItem::getParent (void) const"
+
+.PP
+Get the parent of this workprint item\&. This functionality is implemented as member functions so that traversal can be modified under certain conditions\&. For example, some workprint items can be marked as present for certain target platform types\&. File inclusion nodes can also be skipped using this mechanism\&.
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the workprint item's parent is returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpItem::getPrev (void) const"
+
+.PP
+Get the previous child in the containership hierarchy\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the previous child is returned\&. 
+.RE
+.PP
+
+.SS "virtual \fBMleDwpType\fP MleDwpItem::getTypeId (void) const\fR [virtual]\fP"
+
+.PP
+Get the workprint type identifier\&. Subclasses must redefine this method to return their subclass specific workprint item type identifier\&. The \fBMLE_DWP_*\fP macros below do this automatically\&.
+.PP
+\fBReturns\fP
+.RS 4
+A workprint type identifier is returned\&. 
+.RE
+.PP
+
+.SS "virtual const char * MleDwpItem::getTypeName (void) const\fR [virtual]\fP"
+
+.PP
+Get the workprint type name\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the workprint's type name is returned\&. 
+.RE
+.PP
+
+.SS "void * MleDwpItem::getUserData (void) const\fR [inline]\fP"
+
+.PP
+Get the user data\&. \fI\fBgetUserData()\fP\fP returns the user data field for an item\&. This field is available for use by applications\&.
+.PP
+\fBReturns\fP
+.RS 4
+The user data is returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpItem::hasAnyTag (void) const"
+
+.PP
+Check if the workprint item has any tags\&. 
+.PP
+\fBReturns\fP
+.RS 4
+If the workprint item has any tags, then \fBTRUE\fP will be returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpItem::hasTag (const char * tag) const"
+
+.PP
+Check if the workprint item has a specific tag\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItag\fP The tag to check against\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the workprint item has the specified tag, then \fBTRUE\fP will be returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::insertChild (\fBMleDwpItem\fP * child, \fBMleDwpItem\fP * beforeChild = \fRNULL\fP)"
+
+.PP
+Insert a child workprint item\&. \fI\fBinsertChild()\fP\fP attaches a child in the position before beforeChild\&. If beforeChild is \fBNULL\fP, the child is appended to the end\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIchild\fP A pointer to the child workprint item to insert\&. 
+.br
+\fIbeforeChild\fP A pointer to the child workprint item to insert the new child ahead of\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpItem::isa (const char * type) const\fR [virtual]\fP"
+
+.PP
+Determine if the workprint item is of a specified type\&. Subclasses must redefine this method to test against their subclass specific workprint item type identifier\&. The \fBMLE_DWP_*\fP macros below do this automatically\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP A pointer to a character string representing a workprint type in which to compare against\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the workprint item is the specified type, then \fBTRUE\fP will be returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpItem::isa (\fBMleDwpType\fP type) const\fR [virtual]\fP"
+
+.PP
+Determine if the workprint item is of the specified type\&. Subclasses must redefine this method to test against their subclass specific workprint item type identifier\&. The \fBMLE_DWP_*\fP macros below do this automatically\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP A MleDwpType in which to compare against\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If the workprint item is the specified type, then \fBTRUE\fP will be returned\&. Otherwise, \fBFALSE\fP will be returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::notify (\fBMleDwpNotifierType\fP notifyType, void * key = \fRNULL\fP)"
+
+.PP
+Notify register listeners of activity in the workprint item hierarchy\&. \fI\fBnotify()\fP\fP informs registered listeners of item creation, modification, or deletion\&. By default (ie\&. a \fBNULL\fP key parameter), creation notifications go to those registered for the LEAF class type\&. Parent class notification must specify the parent class' typeId as the key parameter\&. The key parameter is ignored for chance and delete notifications\&. This method is ordinarily invoked by subclasses in their \fIset*()\fP methods\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fInotifyType\fP The type of notification to perform\&. Valid types include: 
+.br
+\fIkey\fP A key used to extend notification\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpItem::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpItem::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "static \fBMleDwpItem\fP * MleDwpItem::read (\fBMleDwpInput\fP * in, \fBMleDwpItem\fP * parent = \fRNULL\fP)\fR [static]\fP"
+
+.PP
+Read in workprint items\&. \fI\fBread()\fP\fP reads an item in (note it is a static member function), and attaches it to an optional parent item argument\&. \fI\fBread()\fP\fP reads the item type, uses the registry to create a new item of that type, calls the virtual \fI\fBreadContents()\fP\fP function to read in the type-specific information, and then recursively reads any contained items\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIin\fP The input stream to read the workprint items from\&. 
+.br
+\fIparent\fP A pointer to a workprint item in which to attach the new workprint items too\&. 
+.RE
+.PP
+
+.SS "static \fBMleDwpItem\fP * MleDwpItem::readAll (const char * filename)\fR [static]\fP"
+
+.PP
+Read all items from the specifed file\&. \fI\fBreadAll()\fP\fP reads in everything from a file and returns it all under a container\&. This is a special container that writes its children out without writing itself, so a \fI\fBreadAll()\fP\fP and a \fI\fBwrite()\fP\fP will not add a layer of hierarchy to the workprint file\&. There are two versions of \fI\fBreadAll()\fP\fP - one takes an input object and one takes a filename\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIin\fP The input file to read the workprint from\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The resulting workprint hierarchy is returned\&. 
+.RE
+.PP
+
+.SS "static \fBMleDwpItem\fP * MleDwpItem::readAll (\fBMleDwpInput\fP * in)\fR [static]\fP"
+
+.PP
+Read all items from the specifed input stream\&. \fI\fBreadAll()\fP\fP reads in everything from an input object and returns it all under a container\&. This is a special container that writes its children out without writing itself, so a \fI\fBreadAll()\fP\fP and a \fI\fBwrite()\fP\fP will not add a layer of hierarchy to the workprint file\&. There are two versions of \fI\fBreadAll()\fP\fP - one takes an input object and one takes a filename\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIin\fP The input stream to read the workprint from\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The resulting workprint hierarchy is returned\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpItem::readContents (\fBMleDwpInput\fP * in)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Read the contents of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIThe\fP input object to read from\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If successful, \fB0\fP will be returned\&. If unsuccessful, then a nonzero value will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpActor\fP, \fBMleDwpActorDef\fP, \fBMleDwpActorSet\fP, \fBMleDwpActorTemplate\fP, \fBMleDwpBoot\fP, \fBMleDwpCast\fP, \fBMleDwpCastRef\fP, \fBMleDwpConverter\fP, \fBMleDwpDelegateAttachment\fP, \fBMleDwpDelegateBinding\fP, \fBMleDwpDelegateDef\fP, \fBMleDwpDelegateForumMapping\fP, \fBMleDwpDSOFile\fP, \fBMleDwpEnumDef\fP, \fBMleDwpFile\fP, \fBMleDwpFiletype\fP, \fBMleDwpForum\fP, \fBMleDwpForumDef\fP, \fBMleDwpGroup\fP, \fBMleDwpGroupRef\fP, \fBMleDwpHeaderFile\fP, \fBMleDwpInclude\fP, \fBMleDwpLimits\fP, \fBMleDwpMedia\fP, \fBMleDwpMediaRef\fP, \fBMleDwpMediaRefClass\fP, \fBMleDwpMediaRefSource\fP, \fBMleDwpMediaRefTarget\fP, \fBMleDwpPackage\fP, \fBMleDwpProperty\fP, \fBMleDwpPropertyDef\fP, \fBMleDwpRoleAttachment\fP, \fBMleDwpRoleBinding\fP, \fBMleDwpRoleDef\fP, \fBMleDwpRoleSetMapping\fP, \fBMleDwpScene\fP, \fBMleDwpSet\fP, \fBMleDwpSetDef\fP, \fBMleDwpSourceFile\fP, \fBMleDwpStage\fP, \fBMleDwpStageDef\fP, and \fBMleDwpUnknown\fP\&.
+.SS "static void MleDwpItem::registerType (const char * name, \fBMleDwpItem\fP *(*)(void) func)\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+Register the specified DWP item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIname\fP The name of the DWP item type\&. 
+.br
+\fIfunc\fP The creation function for workprints of this type\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::removeChild (\fBMleDwpItem\fP * child)"
+
+.PP
+Remove a child workprint item\&. \fI\fBremoveChild()\fP\fP removes a linkage, but does not delete the former child\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIchild\fP A pointer to the workprint item to remove all linkages from\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::removeTag (const char * tag)"
+
+.PP
+Remove a tag\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIThe\fP tag to remove from the workprint item\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::setDiscriminator (\fBMleDwpDiscriminator\fP * discrim)"
+
+.PP
+Set discrimination\&. This functionality allows controlling traversal by attaching an object that evaluates how an item should be traversed\&. \fI\fBsetDiscriminator()\fP\fP replaces the existing discriminator without deleting it (so discriminator state may be saved and restored by doing a 'get' followed by a 'set')\&. Passing \fBNULL\fP means that discrimination is not active, but is reserved for temporary conditions\&.
+.PP
+Discriminators are shared by all items in a \fR\fBMleDwpItem\fP\fP tree, and thus, setting a discriminator results in the set to the same discriminator for all descendents\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIdiscrim\fP A pointer to a discriminator\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::setName (const char * name)"
+
+.PP
+Set the name of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIname\fP A pointer to a character string representing the name of the workprint item\&. 
+.RE
+.PP
+
+.SS "void MleDwpItem::setUserData (void * u)\fR [inline]\fP"
+
+.PP
+Set some user data\&. \fI\fBsetUserData()\fP\fP sets the user data field on an item\&. This field is available for use by applications\&. 
+.SS "static \fBMleDwpItem\fP * MleDwpItem::typeId (void)\fR [static]\fP"
+
+.PP
+A type identifier for generic workprint items\&. This is provided for workprint items which do not specify a specifc type\&.
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a generic workprint type identifier is returned\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpItem::write (\fBMleDwpOutput\fP * out, int writeChildren = \fR1\fP)\fR [virtual]\fP"
+
+.PP
+Write out the workprint item\&. \fI\fBwrite()\fP\fP writes the item out, setting up the container, invoking the \fI\fBreadContents()\fP\fP virtual function, and recursively writing all the contained items\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIout\fP The output stream to write the workprint item to\&. 
+.br
+\fIwriteChildren\fP A flag indicating whether to write out the children of the workprint item\&. By default, the child hierachy will be written out\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+Zero is returned on a successful write, nonzero on error\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpContainer\fP, \fBMleDwpCast\fP, \fBMleDwpCastRef\fP, \fBMleDwpFile\fP, \fBMleDwpGroup\fP, \fBMleDwpGroupRef\fP, \fBMleDwpInclude\fP, \fBMleDwpScene\fP, and \fBMleDwpUnknown\fP\&.
+.SS "virtual int MleDwpItem::writeContents (\fBMleDwpOutput\fP * out)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Write the contents of the workprint item\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIout\fP The output object to write to\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+If successful, \fB0\fP will be returned\&. If unsuccessful, then a nonzero value will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpActor\fP, \fBMleDwpActorDef\fP, \fBMleDwpActorSet\fP, \fBMleDwpActorTemplate\fP, \fBMleDwpBoot\fP, \fBMleDwpCast\fP, \fBMleDwpCastRef\fP, \fBMleDwpConverter\fP, \fBMleDwpDelegateAttachment\fP, \fBMleDwpDelegateBinding\fP, \fBMleDwpDelegateDef\fP, \fBMleDwpDelegateForumMapping\fP, \fBMleDwpDSOFile\fP, \fBMleDwpEnumDef\fP, \fBMleDwpFiletype\fP, \fBMleDwpForum\fP, \fBMleDwpForumDef\fP, \fBMleDwpGroup\fP, \fBMleDwpGroupRef\fP, \fBMleDwpHeaderFile\fP, \fBMleDwpLimits\fP, \fBMleDwpMedia\fP, \fBMleDwpMediaRef\fP, \fBMleDwpMediaRefClass\fP, \fBMleDwpMediaRefSource\fP, \fBMleDwpMediaRefTarget\fP, \fBMleDwpPackage\fP, \fBMleDwpProperty\fP, \fBMleDwpPropertyDef\fP, \fBMleDwpRoleAttachment\fP, \fBMleDwpRoleBinding\fP, \fBMleDwpRoleDef\fP, \fBMleDwpRoleSetMapping\fP, \fBMleDwpScene\fP, \fBMleDwpSet\fP, \fBMleDwpSetDef\fP, \fBMleDwpSourceFile\fP, \fBMleDwpStage\fP, and \fBMleDwpStageDef\fP\&.
+.SH "Member Data Documentation"
+.PP 
+.SS "MleDSOLoader MleDwpItem::g_loader\fR [static]\fP"
+
+.PP
+A DSO loader\&. This is a static DSO loader object that can be used to load in new item classes or datatype classes\&. 
+.SS "\fBMleDwpDiscriminator\fP* MleDwpItem::m_discriminator\fR [protected]\fP"
+
+.PP
+The discriminator\&. 
+.SS "\fBMleDwpItem\fP* MleDwpItem::m_first\fR [protected]\fP"
+
+.PP
+The first sibling\&. 
+.SS "\fBMleDwpItem\fP* MleDwpItem::m_last\fR [protected]\fP"
+
+.PP
+The last sibling\&. 
+.SS "char* MleDwpItem::m_name\fR [protected]\fP"
+
+.PP
+The name of the item\&. 
+.SS "\fBMleDwpItem\fP* MleDwpItem::m_next\fR [protected]\fP"
+
+.PP
+The next sibling\&. 
+.SS "\fBMleDwpItem\fP* MleDwpItem::m_parent\fR [protected]\fP"
+
+.PP
+The parent of this item\&. 
+.SS "\fBMleDwpItem\fP* MleDwpItem::m_prev\fR [protected]\fP"
+
+.PP
+The previous sibling\&. 
+.SS "\fB_MleDwpTag\fP* MleDwpItem::m_tagFirst\fR [protected]\fP"
+
+.SS "\fB_MleDwpTag\fP * MleDwpItem::m_tagLast\fR [protected]\fP"
+
+.SS "void* MleDwpItem::m_userData\fR [protected]\fP"
+
+.PP
+Associated user data\&. 
+.SS "\fBMleDwpStrKeyDict\fP MleDwpItem::typeRegistry\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+Type registry to support reading files\&. In order to be able to read new items out of a workprint, classes register themselves with their workprint name and a function that creates an instance into a registry that the \fR\fBMleDwpItem\fP\fP class manages\&. When a type name is encountered in a read, the registry is consulted and the creation function is used to create an appropriate instance\&. If a registered class is not found, an instance of type \fR\fBMleDwpUnknown\fP\fP is created\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

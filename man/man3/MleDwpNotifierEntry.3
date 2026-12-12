@@ -1,0 +1,122 @@
+.TH "MleDwpNotifierEntry" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpNotifierEntry \- This is the struct managed by a notifier Its use is internal for the most part, but is made public for any exceptions\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpNotifier\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "void * \fBkey\fP"
+.br
+.RI "The key for the entry\&. "
+.ti -1c
+.RI "\fBMleDwpNotifierFunc\fP \fBfunc\fP"
+.br
+.RI "The callback function\&. "
+.ti -1c
+.RI "void * \fBclient\fP"
+.br
+.RI "The client for the callback\&. "
+.ti -1c
+.RI "\fBMleDwpNotifierEntry\fP * \fBnext\fP"
+.br
+.RI "The next entry in the list of notifiers\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the struct managed by a notifier Its use is internal for the most part, but is made public for any exceptions\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpNotifierEntry::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifierEntry::operator delete[] (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpNotifierEntry::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpNotifierEntry::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "void* MleDwpNotifierEntry::client"
+
+.PP
+The client for the callback\&. 
+.SS "\fBMleDwpNotifierFunc\fP MleDwpNotifierEntry::func"
+
+.PP
+The callback function\&. 
+.SS "void* MleDwpNotifierEntry::key"
+
+.PP
+The key for the entry\&. 
+.SS "\fBMleDwpNotifierEntry\fP* MleDwpNotifierEntry::next"
+
+.PP
+The next entry in the list of notifiers\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

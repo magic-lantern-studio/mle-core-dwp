@@ -1,0 +1,390 @@
+.TH "MleDwpFinder" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpFinder \- This class is a utility object that finds items in a \fBMleDwpItem\fP hierarchy\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpFinder\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpFinder\fP (const char *type, const char *name=NULL, int findAll=0)"
+.br
+.RI "The constructor takes the string name of the item class to look for, the string name of the item instance to look for, and the flag to find all matching items\&. "
+.ti -1c
+.RI "\fBMleDwpFinder\fP (\fBMleDwpType\fP type=NULL, const char *name=NULL, int findAll=0)"
+.br
+.RI "The constructor takes the type id of the item class to look for, the string name of the item instance to look for, and the flag to find all matching items\&. "
+.ti -1c
+.RI "\fB~MleDwpFinder\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual \fBMleDwpItem\fP * \fBfind\fP (\fBMleDwpItem\fP *top)"
+.br
+.RI "Execute a search\&. "
+.ti -1c
+.RI "void \fBsetType\fP (const char *type)"
+.br
+.RI "Set search type\&. "
+.ti -1c
+.RI "void \fBsetType\fP (\fBMleDwpType\fP type)"
+.br
+.RI "Set search type\&. "
+.ti -1c
+.RI "void \fBsetName\fP (const char *name)"
+.br
+.RI "Set search name\&. "
+.ti -1c
+.RI "void \fBsetCallback\fP (\fBMleDwpFinderCallback\fP cb, void *data)"
+.br
+.RI "\fI\fBsetCallback()\fP\fP allows the application to pass in a function to implement a search criterion\&. "
+.ti -1c
+.RI "void \fBsetFindAll\fP (int flag)"
+.br
+.RI "\fI\fBsetFindAll()\fP\fP configures find termination\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP * \fBgetItem\fP (void) const"
+.br
+.RI "Get first result of search\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP ** \fBgetItems\fP (void) const"
+.br
+.RI "Get results of search\&. "
+.ti -1c
+.RI "int \fBgetNumItems\fP (void) const"
+.br
+.RI "Get the number of items found\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Static Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "static int \fBexecute\fP (\fBMleDwpFinder\fP *finder, \fBMleDwpItem\fP *item)"
+.br
+.RI "Execute the search algorithm\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "char * \fBm_name\fP"
+.br
+.RI "The name of the item to find\&. "
+.ti -1c
+.RI "char * \fBm_typeString\fP"
+.br
+.RI "The type of item to find\&. "
+.ti -1c
+.RI "\fBMleDwpType\fP \fBm_type\fP"
+.br
+.RI "The type of item to find\&. "
+.ti -1c
+.RI "int \fBm_findAll\fP"
+.br
+.RI "Flag indicating whether to find all matching items, or just the first one\&. "
+.ti -1c
+.RI "\fBMleDwpFinderCallback\fP \fBm_callback\fP"
+.br
+.RI "The callback to use when each item is found\&. "
+.ti -1c
+.RI "void * \fBm_cbdata\fP"
+.br
+.RI "Client data ssociated with the callback\&. "
+.ti -1c
+.RI "int \fBm_numItems\fP"
+.br
+.RI "The number of items found\&. "
+.ti -1c
+.RI "\fBMleDwpItem\fP ** \fBm_items\fP"
+.br
+.RI "A pointer to an array of found items\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class is a utility object that finds items in a \fBMleDwpItem\fP hierarchy\&. 
+
+Items may be found by name, by type, or by other criteria by passing in a callback function\&. Here is an example usage that finds an actor Group named 'group17': 
+.PP
+.PP
+.nf
+MleDwpItem *rootItem;
+\&.\&.\&.
+MleDwpFinder finder;
+finder\&.setName("group17");
+finder\&.setType(MleDwpGroup::typeId);
+finder\&.find(rootItem);
+
+MleDwpItem *group = finder\&.getItem();
+.fi
+.PP
+ 
+.PP
+This example showed finding by name and type in combination\&. Name and type can also be used exclusively\&. Either the first item found or all items matching the find criteria can be returned\&. 
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpItem\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpFinder::MleDwpFinder (const char * type, const char * name = \fRNULL\fP, int findAll = \fR0\fP)"
+
+.PP
+The constructor takes the string name of the item class to look for, the string name of the item instance to look for, and the flag to find all matching items\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP If type is \fBNULL\fP, any type will match\&. 
+.br
+\fIname\fP If name is \fBNULL\fP, any name will match\&. 
+.br
+\fIfindAll\fP If findAll is nonzero, the finder will find all matching items in the hierarchy\&. 
+.RE
+.PP
+
+.SS "MleDwpFinder::MleDwpFinder (\fBMleDwpType\fP type = \fRNULL\fP, const char * name = \fRNULL\fP, int findAll = \fR0\fP)"
+
+.PP
+The constructor takes the type id of the item class to look for, the string name of the item instance to look for, and the flag to find all matching items\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP If type is \fBNULL\fP, any type will match\&. 
+.br
+\fIname\fP If name is \fBNULL\fP, any name will match\&. 
+.br
+\fIfindAll\fP If findAll is nonzero, the finder will find all matching items in the hierarchy\&. 
+.RE
+.PP
+
+.SS "MleDwpFinder::~MleDwpFinder ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "static int MleDwpFinder::execute (\fBMleDwpFinder\fP * finder, \fBMleDwpItem\fP * item)\fR [static]\fP, \fR [protected]\fP"
+
+.PP
+Execute the search algorithm\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIfinder\fP A reference to the finder specifying the search criteria\&. 
+.br
+\fIitem\fP The top of the workprint hierarchy to begin execution against\&. 
+.RE
+.PP
+
+.SS "virtual \fBMleDwpItem\fP * MleDwpFinder::find (\fBMleDwpItem\fP * top)\fR [virtual]\fP"
+
+.PP
+Execute a search\&. \fI\fBfind()\fP\fP is passed the top of a workprint hierarchy\&. The result of the find operation is retained within the finder object\&. For convenience, the first matching item found is the return value\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItop\fP The top of the workprint hierarchy to being searching\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The first matching item found is returned\&. \fBNULL\fP will be returned if now matching item is found\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP * MleDwpFinder::getItem (void) const"
+
+.PP
+Get first result of search\&. \fI\fBgetItem()\fP\fP returns a pointer to the first item found (whether the finder terminated after the first item or not)\&.
+.PP
+\fBReturns\fP
+.RS 4
+It returns \fBNULL\fP if no items were found\&. If an item matching the criteria is found, the a pointer to it will be returned\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpItem\fP ** MleDwpFinder::getItems (void) const"
+
+.PP
+Get results of search\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to an array of the item pointers is returned\&. If no items matching the criteria were found, then \fBNULL\fP will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpFinder::getNumItems (void) const"
+
+.PP
+Get the number of items found\&. 
+.PP
+\fBReturns\fP
+.RS 4
+The number of items found is returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpFinder::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpFinder::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::setCallback (\fBMleDwpFinderCallback\fP cb, void * data)"
+
+.PP
+\fI\fBsetCallback()\fP\fP allows the application to pass in a function to implement a search criterion\&. The function will receive a pointer to every item on the traversal and the client data argument passed in\&. The function should return nonzero on a match\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIcb\fP A pointer to the callback\&. 
+.br
+\fIdata\fP A pointer to client data to associate with the callback\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::setFindAll (int flag)"
+
+.PP
+\fI\fBsetFindAll()\fP\fP configures find termination\&. If the argument passed is nonzero, all items matching the criteria will be found\&. Otherwise, only the first matching item will be found\&. This parameter may also be set in the constructor when the finder is created\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIflag\fP A flag indicating whether all items matching the criteria should be found, or just the first one\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::setName (const char * name)"
+
+.PP
+Set search name\&. \fI\fBsetName()\fP\fP can be used to find a particular item name\&. If the name is not set or is set to \fBNULL\fP, then it is not used as criteria\&. This parameter may also be set in the constructor when the finder is created\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIname\fP A pointer to a character string representing the name of the workprint to set\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::setType (const char * type)"
+
+.PP
+Set search type\&. \fI\fBsetType()\fP\fP can be used to find a particular item type\&. If the type is not set or is set to \fBNULL\fP, then it is not used as criteria\&. This parameter may also be set in the constructor when the finder is created\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP The workprint type to set\&. 
+.RE
+.PP
+
+.SS "void MleDwpFinder::setType (\fBMleDwpType\fP type)"
+
+.PP
+Set search type\&. \fI\fBsetType()\fP\fP can be used to find a particular item type\&. If the type is not set or is set to \fBNULL\fP, then it is not used as criteria\&. This parameter may also be set in the constructor when the finder is created\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fItype\fP The workprint type to set\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMleDwpFinderCallback\fP MleDwpFinder::m_callback\fR [protected]\fP"
+
+.PP
+The callback to use when each item is found\&. 
+.SS "void* MleDwpFinder::m_cbdata\fR [protected]\fP"
+
+.PP
+Client data ssociated with the callback\&. 
+.SS "int MleDwpFinder::m_findAll\fR [protected]\fP"
+
+.PP
+Flag indicating whether to find all matching items, or just the first one\&. 
+.SS "\fBMleDwpItem\fP** MleDwpFinder::m_items\fR [protected]\fP"
+
+.PP
+A pointer to an array of found items\&. 
+.SS "char* MleDwpFinder::m_name\fR [protected]\fP"
+
+.PP
+The name of the item to find\&. 
+.SS "int MleDwpFinder::m_numItems\fR [protected]\fP"
+
+.PP
+The number of items found\&. 
+.SS "\fBMleDwpType\fP MleDwpFinder::m_type\fR [protected]\fP"
+
+.PP
+The type of item to find\&. 
+.SS "char* MleDwpFinder::m_typeString\fR [protected]\fP"
+
+.PP
+The type of item to find\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

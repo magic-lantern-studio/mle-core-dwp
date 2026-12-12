@@ -1,0 +1,146 @@
+.TH "MleDwpDictIter" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDictIter \- This is an iterator for a \fR\fBMleDwpDict\fP\fP\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDict\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDictIter\fP (const \fBMleDwpDict\fP &dict)"
+.br
+.RI "A constructor,\&. "
+.ti -1c
+.RI "const void * \fBgetKey\fP (void) const"
+.br
+.RI "Get the current key\&. "
+.ti -1c
+.RI "const void * \fBgetValue\fP (void) const"
+.br
+.RI "Get the current value\&. "
+.ti -1c
+.RI "int \fBnext\fP ()"
+.br
+.RI "Iterates to the next item in the dictionary\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is an iterator for a \fR\fBMleDwpDict\fP\fP\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDictIter::MleDwpDictIter (const \fBMleDwpDict\fP & dict)"
+
+.PP
+A constructor,\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIdict\fP A reference to the dictionary to iterate over\&. 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "const void * MleDwpDictIter::getKey (void) const"
+
+.PP
+Get the current key\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the current key is returned\&. Otherwise, \fBNULL\fP is returned if none are remaining to be iterated over\&. 
+.RE
+.PP
+
+.SS "const void * MleDwpDictIter::getValue (void) const"
+
+.PP
+Get the current value\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the current value is returned\&. Otherwise, \fBNULL\fP is returned if none are remaining to be iterated over\&. 
+.RE
+.PP
+
+.SS "int MleDwpDictIter::next ()"
+
+.PP
+Iterates to the next item in the dictionary\&. 
+.PP
+\fBReturns\fP
+.RS 4
+\fB0\fP is returned if no items are left, nonzero if there is a new current item\&. 
+.RE
+.PP
+
+.SS "void MleDwpDictIter::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDictIter::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDictIter::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDictIter::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

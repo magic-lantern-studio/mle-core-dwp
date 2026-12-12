@@ -1,0 +1,218 @@
+.TH "MleDwpTagAllDiscriminator" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpTagAllDiscriminator \- This is the discriminator used by Magic Lantern tools\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpTagAllDiscriminator\&.h>\fP
+.PP
+Inherits \fBMleDwpTagDiscriminator\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fBState\fP \fBdiscriminate\fP (const \fBMleDwpItem\fP *item)"
+.br
+.RI "This is the discrimination function\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpTagDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpTagDiscriminator\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpTagDiscriminator\fP (void)"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBaddTag\fP (const char *tag)"
+.br
+.RI "Adds a string tag to the discriminator\&. "
+.ti -1c
+.RI "void \fBremoveTag\fP (const char *tag)"
+.br
+.RI "Removes the string tag from the discriminator\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDiscriminator\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "short \fBgetEnabled\fP (void)"
+.br
+.RI "Check if the discriminator is enabled\&. "
+.ti -1c
+.RI "short \fBsetEnabled\fP (short flag)"
+.br
+.RI "Enable or disable discriminator, returning previous state\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "int \fBhasTag\fP (const char *itemTagString)"
+.br
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Public Types inherited from \fBMleDwpDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "enum \fBState\fP { \fBUSE\fP, \fBPHANTOM\fP, \fBSKIP\fP }"
+.br
+.RI "An enumeration specifying the state of discrimination\&. "
+.in -1c
+
+Protected Attributes inherited from \fBMleDwpTagDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "\fB_MleDwpTag\fP * \fBm_tagList\fP"
+.br
+.RI "The list of tags\&. "
+.in -1c
+
+Protected Attributes inherited from \fBMleDwpDiscriminator\fP
+.in +1c
+.ti -1c
+.RI "short \fBm_enabled\fP"
+.br
+.RI "Flag indicating if this discriminator is enabled\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the discriminator used by Magic Lantern tools\&. 
+
+Discrimination is done by the following method:  
+.PD 0
+.IP "1." 4
+
+.PP
+an item has no tags, it's shown\&. 
+.PD 0
+.IP "1." 4
+
+.PP
+of an item's tags have to be in the discriminator\&. This is an AND, i\&.e\&. the item tags have to be a subset of the discriminator tags\&. 
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpTagDiscriminator\fP, \fBMleDwpDiscriminator\fP 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual \fBState\fP MleDwpTagAllDiscriminator::discriminate (const \fBMleDwpItem\fP * item)\fR [virtual]\fP"
+
+.PP
+This is the discrimination function\&. 
+.PP
+Reimplemented from \fBMleDwpTagDiscriminator\fP\&.
+.SS "int MleDwpTagAllDiscriminator::hasTag (const char * itemTagString)\fR [protected]\fP"
+
+.SS "void MleDwpTagAllDiscriminator::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpTagAllDiscriminator::operator delete[] (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpTagAllDiscriminator::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpTagAllDiscriminator::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

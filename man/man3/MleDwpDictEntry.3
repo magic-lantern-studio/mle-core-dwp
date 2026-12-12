@@ -1,0 +1,168 @@
+.TH "MleDwpDictEntry" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpDictEntry \- This is an entry in a dictionary\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpDict\&.h>\fP
+.PP
+Inherited by \fBMleDwpStrKeyDictEntry\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDictEntry\fP (void)"
+.br
+.RI "The default constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpDictEntry\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "virtual void \fBsetKey\fP (const void *key)"
+.br
+.RI "Copies the key into an entry\&. "
+.ti -1c
+.RI "virtual void \fBsetValue\fP (const void *value)"
+.br
+.RI "Copies the value into an entry\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "void * \fBm_key\fP"
+.br
+.RI "The dictionary key for the entry\&. "
+.ti -1c
+.RI "void * \fBm_value\fP"
+.br
+.RI "The value of the dictionary entry\&. "
+.ti -1c
+.RI "\fBMleDwpDictEntry\fP * \fBm_next\fP"
+.br
+.RI "The next entry in the dictionary\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is an entry in a dictionary\&. 
+
+It is a basic linked list element with two values, a key for lookup and a value\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpDictEntry::MleDwpDictEntry (void)\fR [inline]\fP"
+
+.PP
+The default constructor\&. 
+.SS "virtual MleDwpDictEntry::~MleDwpDictEntry ()\fR [inline]\fP, \fR [virtual]\fP"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpDictEntry::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpDictEntry::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDictEntry::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpDictEntry::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual void MleDwpDictEntry::setKey (const void * key)\fR [virtual]\fP"
+
+.PP
+Copies the key into an entry\&. The default just does a pointer copy\&. This virtual is provided so that copies can be made either by reference or by value\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to the key to set\&. 
+.RE
+.PP
+
+.PP
+Reimplemented in \fBMleDwpStrKeyDictEntry\fP\&.
+.SS "virtual void MleDwpDictEntry::setValue (const void * value)\fR [virtual]\fP"
+
+.PP
+Copies the value into an entry\&. The default just does a pointer copy\&. This virtual is provided so that copies can be made either by reference or by value\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIvalue\fP A pointer to the value to set\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "void* MleDwpDictEntry::m_key"
+
+.PP
+The dictionary key for the entry\&. 
+.SS "\fBMleDwpDictEntry\fP* MleDwpDictEntry::m_next"
+
+.PP
+The next entry in the dictionary\&. 
+.SS "void* MleDwpDictEntry::m_value"
+
+.PP
+The value of the dictionary entry\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

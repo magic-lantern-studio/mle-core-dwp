@@ -1,0 +1,108 @@
+.TH "MleDwpInputTable" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpInputTable \- This is the element type for table driven input\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpInput\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Public Attributes"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpInputType\fP \fBtype\fP"
+.br
+.RI "The type of input\&. "
+.ti -1c
+.RI "void * \fBptr\fP"
+.br
+.RI "A pointer to the associated input data\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the element type for table driven input\&. 
+
+An array of this structure may be passed to the input lexer\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpInputTable::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpInputTable::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpInputTable::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpInputTable::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "void* MleDwpInputTable::ptr"
+
+.PP
+A pointer to the associated input data\&. 
+.SS "\fBMleDwpInputType\fP MleDwpInputTable::type"
+
+.PP
+The type of input\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

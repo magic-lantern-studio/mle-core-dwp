@@ -1,0 +1,120 @@
+.TH "MleDwpNotifierPool" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpNotifierPool \- A collection of available notifiers\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpNotifier\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpNotifierPool\fP (int poolsize)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpNotifierPool\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Friends"
+
+.in +1c
+.ti -1c
+.RI "class \fBMleDwpNotifier\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+A collection of available notifiers\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpNotifierPool::MleDwpNotifierPool (int poolsize)"
+
+.PP
+A constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIpoolsize\fP Determines the initial number of entries and the number added on every extension\&. 
+.RE
+.PP
+
+.SS "MleDwpNotifierPool::~MleDwpNotifierPool ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpNotifierPool::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifierPool::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpNotifierPool::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpNotifierPool::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SH "Friends And Related Symbol Documentation"
+.PP 
+.SS "friend class \fBMleDwpNotifier\fP\fR [friend]\fP"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

@@ -1,0 +1,206 @@
+.TH "MleDwpStrKeyDict" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpStrKeyDict \- Implements a dictionary based on keys that reference strings\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpStrKeyDict\&.h>\fP
+.PP
+Inherits \fBMleDwpDict\fP\&.
+.PP
+Inherited by \fBMleDwpDatatypeDict\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpStrKeyDict\fP (int hashsize=\fBMLE_DWP_DICT_DEFHASHSIZE\fP)"
+.br
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBdump\fP ()"
+.br
+.RI "Dump the contents of the dictionary\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpDict\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDict\fP (int hashsize=\fBMLE_DWP_DICT_DEFHASHSIZE\fP)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "virtual \fB~MleDwpDict\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void * \fBfind\fP (const void *key) const"
+.br
+.RI "Finds the value associated with a specified dictionary key\&. "
+.ti -1c
+.RI "void \fBset\fP (const void *key, const void *value)"
+.br
+.RI "Associates a value with a key\&. "
+.ti -1c
+.RI "void \fBremove\fP (const void *key)"
+.br
+.RI "Removes the association of a key\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual \fBMleDwpDictEntry\fP * \fBmakeEntry\fP (void)"
+.br
+.RI "Makes a new entry of type \fBMleDwpStrKeyDictEntry\fP\&. "
+.ti -1c
+.RI "virtual unsigned int \fBhash\fP (const void *key) const"
+.br
+.RI "Implements the integer hashing function for the dictionary\&. "
+.ti -1c
+.RI "virtual int \fBcompare\fP (const void *key0, const void *key1) const"
+.br
+.RI "Compares two keys for equality\&. "
+.in -1c
+
+Protected Member Functions inherited from \fBMleDwpDict\fP
+.in +1c
+.ti -1c
+.RI "\fBMleDwpDictEntry\fP * \fBfindEntry\fP (const void *key) const"
+.br
+.RI "Find an entry in the dictionary\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Protected Attributes inherited from \fBMleDwpDict\fP
+.in +1c
+.ti -1c
+.RI "int \fBm_hashsize\fP"
+.br
+.RI "The size of the hash table\&. "
+.ti -1c
+.RI "\fBMleDwpDictEntry\fP ** \fBm_htable\fP"
+.br
+.RI "A pointer to the hash table\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+Implements a dictionary based on keys that reference strings\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpStrKeyDict::MleDwpStrKeyDict (int hashsize = \fR\fBMLE_DWP_DICT_DEFHASHSIZE\fP\fP)\fR [inline]\fP"
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual int MleDwpStrKeyDict::compare (const void * key0, const void * key1) const\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Compares two keys for equality\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey0\fP A pointer to the first key to compare against\&. 
+.br
+\fIkey1\fP A pointer to the seconde key to compary against\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+0 will be returned if key0 and key1 are equal\&. 1 will be returned if key0 is greater than key1\&. If key0 is less than key1, the -1 will be returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpDict\fP\&.
+.SS "void MleDwpStrKeyDict::dump ()\fR [virtual]\fP"
+
+.PP
+Dump the contents of the dictionary\&. 
+.PP
+Reimplemented from \fBMleDwpDict\fP\&.
+.SS "virtual unsigned int MleDwpStrKeyDict::hash (const void * key) const\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Implements the integer hashing function for the dictionary\&. The hash will be performed on the key that points to a character string\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to the key on which to perform the hash\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The hashed value of the string is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpDict\fP\&.
+.SS "virtual \fBMleDwpDictEntry\fP * MleDwpStrKeyDict::makeEntry (void)\fR [protected]\fP, \fR [virtual]\fP"
+
+.PP
+Makes a new entry of type \fBMleDwpStrKeyDictEntry\fP\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to a new dictionary entry is returned\&. 
+.RE
+.PP
+
+.PP
+Reimplemented from \fBMleDwpDict\fP\&.
+.PP
+Reimplemented in \fBMleDwpDatatypeDict\fP\&.
+.SS "void MleDwpStrKeyDict::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpStrKeyDict::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

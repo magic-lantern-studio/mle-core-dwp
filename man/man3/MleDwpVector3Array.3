@@ -1,0 +1,252 @@
+.TH "MleDwpVector3Array" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpVector3Array \- This is the datatype object for an array of 3-vectors\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpVector3Array\&.h>\fP
+.PP
+Inherits \fBMleDwpArray\fP\&.
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "virtual int \fBreadElement\fP (\fBMleDwpInput\fP *in, void *data) const"
+.br
+.RI "Reads a single Vector3 element from the input object and writes it into the memory location passed in\&. "
+.ti -1c
+.RI "virtual int \fBwriteElement\fP (\fBMleDwpOutput\fP *out, void *data) const"
+.br
+.RI "Interprets the memory location passed in as a Vector3 element, and writes it to the output object\&. "
+.ti -1c
+.RI "virtual int \fBgetElementSize\fP (void) const"
+.br
+.RI "Returns the binary size of a Vecto3 element in bytes\&. "
+.ti -1c
+.RI "virtual void \fBsetElement\fP (\fBMleDwpDataUnion\fP *data, void *src) const"
+.br
+.ti -1c
+.RI "virtual void \fBgetElement\fP (\fBMleDwpDataUnion\fP *data, void *dst) const"
+.br
+.ti -1c
+.RI "virtual void \fBset\fP (\fBMleDwpDataUnion\fP *data, void *src) const"
+.br
+.RI "Copies the value pointed to by src into the property, allocating memory to do that if necessary\&. "
+.ti -1c
+.RI "virtual void \fBget\fP (\fBMleDwpDataUnion\fP *data, void *dst) const"
+.br
+.RI "Copies the value in the property to a memory area pointed to by dst\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpArray\fP
+.in +1c
+.ti -1c
+.RI "virtual int \fBread\fP (\fBMleDwpInput\fP *in, \fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Read the property values for the properties\&. "
+.ti -1c
+.RI "virtual int \fBwrite\fP (\fBMleDwpOutput\fP *out, \fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Write the property values for the properties\&. "
+.ti -1c
+.RI "virtual int \fBgetSize\fP (void) const"
+.br
+.RI "Get the size information for this data type\&. "
+.ti -1c
+.RI "virtual void \fBrelease\fP (\fBMleDwpDataUnion\fP *data) const"
+.br
+.RI "Delete the array held by the data union\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+
+Public Member Functions inherited from \fBMleDwpDatatype\fP
+.in +1c
+.ti -1c
+.RI "virtual const char * \fBgetName\fP (void) const =0"
+.br
+.RI "Get the identity of the data type\&. "
+.ti -1c
+.RI "virtual int \fBisa\fP (\fBMleDwpDatatypeType\fP type) const =0"
+.br
+.RI "Determine if specified type is of this type\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SS "Additional Inherited Members"
+
+
+Static Public Member Functions inherited from \fBMleDwpDatatype\fP
+.in +1c
+.ti -1c
+.RI "static const \fBMleDwpDatatype\fP * \fBfindType\fP (const char *type)"
+.br
+.RI "Registry lookup for the specified type\&. "
+.ti -1c
+.RI "static void \fBdumpRegistry\fP (void)"
+.br
+.RI "Dump the \fBMleDwpDatatype\fP Dictionary for debugging purposes\&. "
+.in -1c
+
+Static Protected Attributes inherited from \fBMleDwpDatatype\fP
+.in +1c
+.ti -1c
+.RI "static \fBMleDwpDatatypeDict\fP \fBg_registry\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is the datatype object for an array of 3-vectors\&. 
+
+BUGS Commas, which are required between array values, must be delimited by white space\&. That is, 
+.PP
+.nf
+1 4 5,2 9 3 will be read incorrectly
+1 4 5 , 2 9 3 will be read correctly
+
+.fi
+.PP
+ Values written by the datatype are output correctly so they may be read by the datatype\&.
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpArray\fP, \fBMleDwpDatatype\fP 
+.RE
+.PP
+
+.SH "Member Function Documentation"
+.PP 
+.SS "virtual void MleDwpVector3Array::get (\fBMleDwpDataUnion\fP * data, void * dst) const\fR [virtual]\fP"
+
+.PP
+Copies the value in the property to a memory area pointed to by dst\&. 
+.PP
+Reimplemented from \fBMleDwpArray\fP\&.
+.SS "virtual void MleDwpVector3Array::getElement (\fBMleDwpDataUnion\fP * data, void * dst) const\fR [virtual]\fP"
+
+.PP
+Implements \fBMleDwpArray\fP\&.
+.SS "virtual int MleDwpVector3Array::getElementSize (void) const\fR [virtual]\fP"
+
+.PP
+Returns the binary size of a Vecto3 element in bytes\&. 
+.PP
+Implements \fBMleDwpArray\fP\&.
+.SS "void MleDwpVector3Array::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpVector3Array::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpVector3Array::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpVector3Array::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "virtual int MleDwpVector3Array::readElement (\fBMleDwpInput\fP * in, void * data) const\fR [virtual]\fP"
+
+.PP
+Reads a single Vector3 element from the input object and writes it into the memory location passed in\&. 
+.PP
+Implements \fBMleDwpArray\fP\&.
+.SS "virtual void MleDwpVector3Array::set (\fBMleDwpDataUnion\fP * data, void * src) const\fR [virtual]\fP"
+
+.PP
+Copies the value pointed to by src into the property, allocating memory to do that if necessary\&. 
+.PP
+Reimplemented from \fBMleDwpArray\fP\&.
+.SS "virtual void MleDwpVector3Array::setElement (\fBMleDwpDataUnion\fP * data, void * src) const\fR [virtual]\fP"
+
+.PP
+Implements \fBMleDwpArray\fP\&.
+.SS "virtual int MleDwpVector3Array::writeElement (\fBMleDwpOutput\fP * out, void * data) const\fR [virtual]\fP"
+
+.PP
+Interprets the memory location passed in as a Vector3 element, and writes it to the output object\&. 
+.PP
+Implements \fBMleDwpArray\fP\&.
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

@@ -1,0 +1,285 @@
+.TH "MleDwpOutput" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpOutput \- This is a generalized output object that is intended to abstract away the actual output type - file, stream, memory buffer, etc\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpOutput\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpOutput\fP (int magicFlag=1)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpOutput\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "int \fBopenFile\fP (const char *filename)"
+.br
+.RI "Set the output sink to be a file\&. "
+.ti -1c
+.RI "int \fBappendFile\fP (const char *filename)"
+.br
+.RI "Set the output sink to be a file that will be appended to\&. "
+.ti -1c
+.RI "void \fBsetFilePointer\fP (FILE *fp)"
+.br
+.RI "Set the output sink to be a file\&. "
+.ti -1c
+.RI "void \fBsetBuffer\fP (char *buffer, int initialSize, char *(*reallocFunc)(char *, int, void *)=NULL, void *reallocData=NULL)"
+.br
+.RI "Set the output sink to be a buffer\&. "
+.ti -1c
+.RI "void \fBsetMagic\fP (int magicFlag)"
+.br
+.RI "Enable writing of header\&. "
+.ti -1c
+.RI "char * \fBgetBuffer\fP (char **buffer=NULL, int *size=NULL)"
+.br
+.RI "Get buffer information back out\&. "
+.ti -1c
+.RI "int \fBwriteString\fP (const char *s)"
+.br
+.ti -1c
+.RI "int \fBwriteFancyString\fP (const char *s)"
+.br
+.ti -1c
+.RI "int \fBwriteInt\fP (int d)"
+.br
+.ti -1c
+.RI "int \fBwriteFloat\fP (float f)"
+.br
+.ti -1c
+.RI "int \fBwriteChar\fP (char c)"
+.br
+.ti -1c
+.RI "int \fBwriteFilename\fP (\fBMleDwpFilename\fP *f)"
+.br
+.ti -1c
+.RI "void \fBsetFilenameExpansion\fP (int onOrOff)"
+.br
+.ti -1c
+.RI "int \fBwriteTerminal\fP (void)"
+.br
+.ti -1c
+.RI "int \fBadjustIndent\fP (int indent)"
+.br
+.ti -1c
+.RI "int \fBflush\fP (void)"
+.br
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete array\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This is a generalized output object that is intended to abstract away the actual output type - file, stream, memory buffer, etc\&. 
+
+
+.PP
+\fBSee also\fP
+.RS 4
+\fBMleDwpInput\fP 
+.RE
+.PP
+
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpOutput::MleDwpOutput (int magicFlag = \fR1\fP)"
+
+.PP
+A constructor\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fImagicFlag\fP The argument to the constructor is a flag that specifies whether to write out a magic identifier at the beginning of the data stream that will verify it to a reader of the stream\&. A nonzero value means that the magic identifier will be written\&. 
+.RE
+.PP
+
+.SS "MleDwpOutput::~MleDwpOutput ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "int MleDwpOutput::adjustIndent (int indent)"
+
+.SS "int MleDwpOutput::appendFile (const char * filename)"
+
+.PP
+Set the output sink to be a file that will be appended to\&. \fI\fBappendFile()\fP\fP opens a file and appends all subsequent writes to it's current contents\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIfilename\fP A pointer to the file name to open\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+Nonzero will be returned in the case of an error\&. Otherwise, 0 will be returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpOutput::flush (void)"
+
+.SS "char * MleDwpOutput::getBuffer (char ** buffer = \fRNULL\fP, int * size = \fRNULL\fP)"
+
+.PP
+Get buffer information back out\&. This function is not const because the buffer may need to be terminated\&. The function may either be used to return the buffer pointer, or the buffer and size may be returned by passing pointers to storage values\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIbuffer\fP The buffer is returned as an output paramater\&. 
+.br
+\fIsize\fP The size of the buffer is returned as an output parameter\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The oputput buffer is returned\&. 
+.RE
+.PP
+
+.SS "int MleDwpOutput::openFile (const char * filename)"
+
+.PP
+Set the output sink to be a file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIfilename\fP A pointer to the file name to open\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+Nonzero will be returned in the case of an error\&. Otherwise, 0 will be returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpOutput::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpOutput::operator delete[] (void * p)"
+
+.PP
+Override operator delete array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpOutput::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpOutput::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpOutput::setBuffer (char * buffer, int initialSize, char *(*)(char *, int, void *) reallocFunc = \fRNULL\fP, void * reallocData = \fRNULL\fP)"
+
+.PP
+Set the output sink to be a buffer\&. \fI\fBsetBuffer()\fP\fP passes in a memory buffer and initial size of the buffer\&. This buffer is assumed to have been allocated by \fImlMalloc()\fP\&. However, optional arguments can be passed if this is not the case to provide a user reallocation function\&. The user function should take a buffer pointer, the requested new size, and user data\&. The function returns a pointer to the new buffer\&. This allows writing to a buffer in shared memory, for example\&.
+.PP
+A handy tip is if \fBNULL</b\&. is passed as the original buffer with an initial size of zero, the reallocation function will be called before any writing is done\&. This works conveniently with the default \fImlMalloc/mlRealloc\fP\&.\fP
+.PP
+\fB
+.PP
+\fBParameters\fP
+.RS 4
+\fIbuffer\fP A pointer to a buffer in which to write output to\&. 
+.br
+\fIinitialSize\fP The initial size of the buffer\&. 
+.br
+\fIreallocFunc\fP A user reallocation function\&. 
+.br
+\fIreallocData\fP User data to be used with the realocation routine\&. 
+.RE
+.PP
+\fP
+.SS "void MleDwpOutput::setFilenameExpansion (int onOrOff)"
+
+.SS "void MleDwpOutput::setFilePointer (FILE * fp)"
+
+.PP
+Set the output sink to be a file\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIfp\fP A pointer to a \fBFILE\fP\&. 
+.RE
+.PP
+
+.SS "void MleDwpOutput::setMagic (int magicFlag)"
+
+.PP
+Enable writing of header\&. Output is generally preceded with a magic string that identifies the type of file\&. In some cases, transcription is not used for file storage but for display or other purpose where the magic header is just an annoyance\&. \fI\fBsetMagic()\fP\fP allows activating or deactivating the writing of the magic header\&. It can also be specified from the constructor\&. Passing a nonzero value activates writing the magic identifier\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fImagicFlag\fP The flag indicating whether to write the magic number or not\&. 
+.RE
+.PP
+
+.SS "int MleDwpOutput::writeChar (char c)"
+
+.SS "int MleDwpOutput::writeFancyString (const char * s)"
+
+.SS "int MleDwpOutput::writeFilename (\fBMleDwpFilename\fP * f)"
+
+.SS "int MleDwpOutput::writeFloat (float f)"
+
+.SS "int MleDwpOutput::writeInt (int d)"
+
+.SS "int MleDwpOutput::writeString (const char * s)"
+
+.SS "int MleDwpOutput::writeTerminal (void)"
+
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.

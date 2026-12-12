@@ -1,0 +1,300 @@
+.TH "MleDwpNotifier" 3 "Version 1.0.0" "mle-core-dwp" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+MleDwpNotifier \- This class implements an Observable pattern with notification callbacks\&.  
+
+.SH SYNOPSIS
+.br
+.PP
+.PP
+\fR#include <DwpNotifier\&.h>\fP
+.SS "Public Member Functions"
+
+.in +1c
+.ti -1c
+.RI "\fBMleDwpNotifier\fP (int hashsize, int poolsize)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "\fBMleDwpNotifier\fP (int hashsize, \fBMleDwpNotifierPool\fP *pool)"
+.br
+.RI "A constructor\&. "
+.ti -1c
+.RI "\fB~MleDwpNotifier\fP ()"
+.br
+.RI "The destructor\&. "
+.ti -1c
+.RI "void \fBaddCallback\fP (const void *key, \fBMleDwpNotifierFunc\fP func, const void *client)"
+.br
+.RI "Adds a callback function with client data to the specified key\&. "
+.ti -1c
+.RI "void \fBremoveCallback\fP (const void *key, \fBMleDwpNotifierFunc\fP func, const void *client)"
+.br
+.RI "Removes a specific callback entry\&. "
+.ti -1c
+.RI "void \fBremoveCallbacks\fP (const void *key)"
+.br
+.RI "Removes all callback entries associated with the specified key\&. "
+.ti -1c
+.RI "void \fBnotify\fP (const void *key, const void *data, \fBMleDwpNotifierType\fP type) const"
+.br
+.RI "Invokes the callbacks on a key\&. "
+.ti -1c
+.RI "\fBMleDwpNotifierPool\fP * \fBgetPool\fP (void) const"
+.br
+.RI "Get the pool\&. "
+.ti -1c
+.RI "void * \fBoperator new\fP (size_t tSize)"
+.br
+.RI "Override operator new\&. "
+.ti -1c
+.RI "void * \fBoperator new[]\fP (size_t tSize)"
+.br
+.RI "Override operator new array\&. "
+.ti -1c
+.RI "void \fBoperator delete\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.ti -1c
+.RI "void \fBoperator delete[]\fP (void *p)"
+.br
+.RI "Override operator delete\&. "
+.in -1c
+.SS "Protected Member Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBinitialize\fP (int hashsize)"
+.br
+.RI "This is an initialization function that the constructors share\&. "
+.ti -1c
+.RI "unsigned int \fBhash\fP (const void *key) const"
+.br
+.RI "The hash function\&. "
+.in -1c
+.SS "Protected Attributes"
+
+.in +1c
+.ti -1c
+.RI "int \fBm_nbuckets\fP"
+.br
+.RI "Number of hash table entries\&. "
+.ti -1c
+.RI "\fBMleDwpNotifierEntry\fP ** \fBm_bucket\fP"
+.br
+.RI "Pointer to the hash table\&. "
+.ti -1c
+.RI "\fBMleDwpNotifierPool\fP * \fBm_pool\fP"
+.br
+.RI "Pointer to the allocation pool\&. "
+.ti -1c
+.RI "int \fBm_ownsPool\fP"
+.br
+.RI "Nonzero if this notifier made the pool\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+This class implements an Observable pattern with notification callbacks\&. 
+
+The workprint notifier object associates callback functions with void * keys\&. One or more callbacks can be registered (with client data) for any key\&. The notifier can issue all the callbacks for a specified key\&. 
+.PP
+The primary use of the workprint notifier is to allow a callback service for whenever workprint items are created or deleted\&. However, the notifier is a general mechanism which can be used for other applications\&. 
+.SH "Constructor & Destructor Documentation"
+.PP 
+.SS "MleDwpNotifier::MleDwpNotifier (int hashsize, int poolsize)"
+
+.PP
+A constructor\&. The notifier does internal allocation of callback entries from a pool in order to avoid memory fragmentation by allocating many small objects\&. Each notifier may have its own pool, or pools may be shared\&. If a pool size is specified in the constructor, a new pool is created\&. The pool size is the number of entries that are allocated at a time; 32 is usually a reasonable number\&. If a pointer to a pool is passed in instead, the new notifier will use that existing pool\&. 
+.PP
+The hash size is the number of hash buckets the notifier will use for internal lookup\&. This is a time and space tradeoff; the general rule of thumb is to make the hash size about the number of expected keys\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIhashsize\fP The hash size\&. 
+.br
+\fIpoolsize\fP The size of the pool\&. 
+.RE
+.PP
+
+.SS "MleDwpNotifier::MleDwpNotifier (int hashsize, \fBMleDwpNotifierPool\fP * pool)"
+
+.PP
+A constructor\&. The notifier does internal allocation of callback entries from a pool in order to avoid memory fragmentation by allocating many small objects\&. Each notifier may have its own pool, or pools may be shared\&. If a pool size is specified in the constructor, a new pool is created\&. The pool size is the number of entries that are allocated at a time; 32 is usually a reasonable number\&. If a pointer to a pool is passed in instead, the new notifier will use that existing pool\&. 
+.PP
+The hash size is the number of hash buckets the notifier will use for internal lookup\&. This is a time and space tradeoff; the general rule of thumb is to make the hash size about the number of expected keys\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIhashsize\fP The hash size\&. 
+.br
+\fIpool\fP A pointer to a preallocated pool\&. 
+.RE
+.PP
+
+.SS "MleDwpNotifier::~MleDwpNotifier ()"
+
+.PP
+The destructor\&. 
+.SH "Member Function Documentation"
+.PP 
+.SS "void MleDwpNotifier::addCallback (const void * key, \fBMleDwpNotifierFunc\fP func, const void * client)"
+
+.PP
+Adds a callback function with client data to the specified key\&. Adding a callback more than once will result in the callback function being called multiple times\&. A DWP item's typeId can be used, in which case create and delete notifications are sent when any item of the specified type is created or destroyed\&. Other types of notifications are not available on a class basis\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP The key for registering the callback function\&. 
+.br
+\fIfunc\fP The callback function being registered\&. 
+.br
+\fIclient\fP The client data to be used when the callback is invoked\&. 
+.RE
+.PP
+
+.SS "\fBMleDwpNotifierPool\fP * MleDwpNotifier::getPool (void) const\fR [inline]\fP"
+
+.PP
+Get the pool\&. 
+.PP
+\fBReturns\fP
+.RS 4
+A pointer to the notifier pool this notifier is using\&. This pointer may be useful to create other notifiers that share the pool\&. 
+.RE
+.PP
+
+.SS "unsigned int MleDwpNotifier::hash (const void * key) const\fR [protected]\fP"
+
+.PP
+The hash function\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP A pointer to the key to hash\&.
+.RE
+.PP
+\fBReturns\fP
+.RS 4
+The hashed value is returned\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifier::initialize (int hashsize)\fR [protected]\fP"
+
+.PP
+This is an initialization function that the constructors share\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIhashsize\fP The size of the hash table to use\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifier::notify (const void * key, const void * data, \fBMleDwpNotifierType\fP type) const"
+
+.PP
+Invokes the callbacks on a key\&. The data and type arguments, in addition to the client data, will be passed to the callback function\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP The key for those callbacks that are to be invoked\&. 
+.br
+\fIdata\fP The data to send via the callback function\&. 
+.br
+\fItype\fP The type of notification causing the callback to be invoked\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifier::operator delete (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifier::operator delete[] (void * p)"
+
+.PP
+Override operator delete\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIp\fP A pointer to the memory to delete\&. 
+.RE
+.PP
+
+.SS "void * MleDwpNotifier::operator new (size_t tSize)"
+
+.PP
+Override operator new\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void * MleDwpNotifier::operator new[] (size_t tSize)"
+
+.PP
+Override operator new array\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fItSize\fP The size, in bytes, to allocate\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifier::removeCallback (const void * key, \fBMleDwpNotifierFunc\fP func, const void * client)"
+
+.PP
+Removes a specific callback entry\&. Both the function pointer and client data must match\&.
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP The key used for registering the callback function\&. 
+.br
+\fIfunc\fP The callback function being removed\&. 
+.br
+\fIclient\fP The client data associated with the callback function\&. 
+.RE
+.PP
+
+.SS "void MleDwpNotifier::removeCallbacks (const void * key)"
+
+.PP
+Removes all callback entries associated with the specified key\&. 
+.PP
+\fBParameters\fP
+.RS 4
+\fIkey\fP The key associated with the callback functions to be removed\&. 
+.RE
+.PP
+
+.SH "Member Data Documentation"
+.PP 
+.SS "\fBMleDwpNotifierEntry\fP** MleDwpNotifier::m_bucket\fR [protected]\fP"
+
+.PP
+Pointer to the hash table\&. 
+.SS "int MleDwpNotifier::m_nbuckets\fR [protected]\fP"
+
+.PP
+Number of hash table entries\&. 
+.SS "int MleDwpNotifier::m_ownsPool\fR [protected]\fP"
+
+.PP
+Nonzero if this notifier made the pool\&. 
+.SS "\fBMleDwpNotifierPool\fP* MleDwpNotifier::m_pool\fR [protected]\fP"
+
+.PP
+Pointer to the allocation pool\&. 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for mle-core-dwp from the source code\&.
