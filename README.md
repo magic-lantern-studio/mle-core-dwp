@@ -27,6 +27,7 @@ Actions CI for Visual Studio 2022
 # Documentation
 Documentation on the Magic Lantern Digitial Workprint library can be found at:
 
+  * [mle-core-dwp API reference](https://magic-lantern-studio.github.io/mle-core-dwp/) (the public headers, also as Unix manual pages)
   * [Digital Workprint Overview](https://github.com/magic-lantern-studio/mle-documentation/wiki/Digital-Workprint)
   * [mle-core-dwp wiki](https://github.com/magic-lantern-studio/mle-core-dwp/wiki)
   * [mle-documentation project wiki](https://github.com/magic-lantern-studio/mle-documentation/wiki)
