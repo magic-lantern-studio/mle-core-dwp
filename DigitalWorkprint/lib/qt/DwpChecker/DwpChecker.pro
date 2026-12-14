@@ -7,26 +7,34 @@ CONFIG -= app_bundle
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
-DEFINES += MLE_NOT_DLL DEBUG
+DEFINES += MLE_NOT_UTIL_DLL MLE_NOT_MATH_DLL MLE_NOT_DWP_DLL
+CONFIG(debug, debug|release) {
+    DEFINES += MLE_DEBUG DEBUG
+    LIB_SUFFIX = d
+}
 
-INCLUDEPATH += $$PWD/../../common/include $$PWD/../../linux/include /opt/MagicLantern/include
+# MLE_ROOT, /opt/MagicLantern if not set, has the installed libraries and
+# takes the install.
+MLE_ROOT = $$(MLE_ROOT)
+isEmpty(MLE_ROOT): MLE_ROOT = /opt/MagicLantern
+
+INCLUDEPATH += $$PWD/../../common/include $$PWD/../../linux/include $$MLE_ROOT/include
 
 SOURCES += \
         $$PWD/../../common/test/dwpCheckerTest.cpp
 
-unix:!macx {
-    LIBS += -L/opt/MagicLantern/lib -lDWP -lmlmath -lmlutil -Wl,--no-as-needed -ldl
-}
-
-macx {
-    LIBS += -L/opt/MagicLantern/lib -lDWP -lmlmath -lmlutil
-}
-
-# Default rules for deployment.
+# Link with the static libraries, as the CMake build does. Install the
+# workprint library (DWP.pro) before building this.
 unix {
-    target.path = /opt/MagicLantern/bin
-    headers.path = /opt/MagicLantern/include/mle
-    headers.files = $$HEADERS
-    INSTALLS += target headers
+    MLE_LIBS = $$MLE_ROOT/lib/libdwp$${LIB_SUFFIX}.a \
+        $$MLE_ROOT/lib/libmlmath$${LIB_SUFFIX}.a \
+        $$MLE_ROOT/lib/libmlutil$${LIB_SUFFIX}.a
+    LIBS += $$MLE_LIBS -ldl
+    PRE_TARGETDEPS += $$MLE_LIBS
 }
-!isEmpty(target.path): INSTALLS += target
+
+# Default rules for deployment, into MLE_ROOT.
+unix {
+    target.path = $$MLE_ROOT/bin
+    INSTALLS += target
+}

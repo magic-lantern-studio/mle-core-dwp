@@ -3,6 +3,16 @@ QT -= gui
 TEMPLATE = lib
 DEFINES += DWP_LIBRARY
 
+# The Debug library is named libdwpd, so that both can be installed. DEBUG,
+# which makes the library print the items that it reads, is left out: the
+# static library, which DwpChecker links, is made from the same objects.
+TARGET = dwp
+CONFIG(debug, debug|release) {
+    TARGET = dwpd
+    DEFINES += MLE_DEBUG
+}
+VERSION = 1.0.0
+
 CONFIG += c++11
 
 # The following define makes your compiler emit warnings if you use
@@ -11,9 +21,14 @@ CONFIG += c++11
 # deprecated API in order to know how to port your code away from it.
 DEFINES += QT_DEPRECATED_WARNINGS
 
-DEFINES += MLE_NOT_DLL DEBUG
+DEFINES += MLE_NOT_UTIL_DLL MLE_NOT_MATH_DLL MLE_NOT_DWP_DLL
 
-INCLUDEPATH += $$PWD/../../common/include $$PWD/../../linux/include /opt/MagicLantern/include
+# MLE_ROOT, /opt/MagicLantern if not set, has the other libraries and takes
+# the install.
+MLE_ROOT = $$(MLE_ROOT)
+isEmpty(MLE_ROOT): MLE_ROOT = /opt/MagicLantern
+
+INCLUDEPATH += $$PWD/../../common/include $$PWD/../../linux/include $$MLE_ROOT/include
 
 # You can also make your code fail to compile if it uses deprecated APIs.
 # In order to do so, uncomment the following line.
@@ -195,15 +210,22 @@ HEADERS += \
     $$PWD/../../linux/include/mle/DwpPlatformDefs.h \
     $$PWD/../../linux/include/mle/DwpPlatformTypes.h
 
+# As in the CMake build, the library records no dependency on libmlmath and
+# libmlutil: a program links with all three.
+# Make the static library too, from the objects of the shared one.
 unix {
-    LIBS += -L/opt/MagicLantern/lib -lmlmath -lmlutil
+    STATIC_LIB = lib$${TARGET}.a
+    QMAKE_POST_LINK = $(DEL_FILE) $$STATIC_LIB && $(AR) $$STATIC_LIB $(OBJECTS)
+    QMAKE_CLEAN += $$STATIC_LIB
 }
 
-# Default rules for deployment.
+# Default rules for deployment, into MLE_ROOT.
 unix {
-    target.path = /opt/MagicLantern/lib
-    headers.path = /opt/MagicLantern/include/mle
+    target.path = $$MLE_ROOT/lib
+    staticlib.path = $$MLE_ROOT/lib
+    staticlib.files = $$OUT_PWD/$$STATIC_LIB
+    staticlib.CONFIG += no_check_exist
+    headers.path = $$MLE_ROOT/include/mle
     headers.files = $$HEADERS
-    INSTALLS += target headers
+    INSTALLS += target staticlib headers
 }
-!isEmpty(target.path): INSTALLS += target
