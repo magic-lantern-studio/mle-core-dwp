@@ -55,6 +55,7 @@
 #include "mle/DwpDiscriminator.h"
 
 #include "mle/mlAssert.h"
+#include "mle/mlLog.h"
 #include "mle/mlMalloc.h"
 
 
@@ -1073,19 +1074,7 @@ MleDwpItem::read(MleDwpInput *in,MleDwpItem *parent)
 		return NULL;
 	}
 
-#ifdef DEBUG
-#if defined(__linux__)
-#if defined(HAVE_LOG4CXX)
-	LOG4CXX_DEBUG(g_dwpLogger, "DwpItem: reading " << buffer);
-#else
-	printf("DwpItem: reading %s.\n", buffer);
-	fflush(stdout);
-#endif /* HAVE_LOG4CXX */
-#else
-    printf("DwpItem: reading %s.\n", buffer);
-    fflush(stdout);
-#endif /* __linux__ */
-#endif /* DEBUG */
+	MLE_LOG_DEBUG("dwp", "DwpItem: reading %s.", buffer);
 
 	/* look up creation function in type registry */
 	MleDwpItem *(*create)(void) =

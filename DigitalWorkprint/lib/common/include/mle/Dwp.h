@@ -106,15 +106,6 @@
 
 #endif /* DEBUG_MEMORY_FAILURE */
 
-#if defined(__linux__)
-#if defined(HAVE_LOG4CXX)
-#include "log4cxx/logger.h"
-
-using namespace log4cxx;
-extern LoggerPtr g_dwpLogger;;
-#endif /* HAVE_LOG4CXX */
-#endif
-
 /**
  * @brief Initialize Digital Workprint library.
  *

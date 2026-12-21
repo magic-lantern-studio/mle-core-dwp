@@ -108,22 +108,6 @@
 #include "mle/DwpMediaRefClass.h"
 #include "mle/DwpFiletype.h"
 
-#if defined(__linux__)
-#if defined(HAVE_LOG4CXX)
-#include "log4cxx/logger.h"
-#include "log4cxx/basicconfigurator.h"
-#include "log4cxx/helpers/exception.h"
-#include "log4cxx/consoleappender.h"
-#include "log4cxx/patternlayout.h"
-
-using namespace log4cxx;
-using namespace log4cxx::helpers;
-
-LoggerPtr g_dwpLogger(Logger::getLogger("DWP"));
-static MlBoolean g_dwpLoggerInitialized = FALSE;
-#endif /* HAVE_LOG4CXX */
-#endif
-
 /*
  * This function initializes Magic Lantern system types.  It is possible
  * to link these in on demand using a DSO, but since they will be
@@ -200,22 +184,4 @@ void mleDwpInit(void)
 	MleDwpMedia::initClass();
 	MleDwpMediaRefClass::initClass();
 	MleDwpFiletype::initClass();
-
-#if defined(__linux__)
-#if defined(HAVE_LOG4CXX)
-	if (!g_dwpLoggerInitialized) {
-		// Create an appender for the logging output pattern.
-		//PatternLayoutPtr patternLayout = std::shared_ptr<log4cxx::PatternLayout>(new PatternLayout("[%-5p] %d %c - %m%n"));
-		//ConsoleAppenderPtr appender = std::shared_ptr<log4cxx::ConsoleAppender>(new ConsoleAppender(patternLayout));
-		PatternLayoutPtr patternLayout = (PatternLayoutPtr)(new PatternLayout("[%-5p] %d %c - %m%n"));
-		ConsoleAppenderPtr appender = (ConsoleAppenderPtr)(new ConsoleAppender(patternLayout));
-
-		/// Set up a simple configuration that logs to the console.
-	    BasicConfigurator::configure(appender);
-	    //LoggerPtr logger(Logger::getLogger("main"));
-	    LOG4CXX_DEBUG(g_dwpLogger, "log4cxx Initialized");
-	    g_dwpLoggerInitialized = TRUE;
-	}
-#endif /* HAVE_LOG4CXX */
-#endif
 }
