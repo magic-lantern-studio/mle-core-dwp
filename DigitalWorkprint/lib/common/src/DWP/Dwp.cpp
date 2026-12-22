@@ -65,10 +65,14 @@
 #include "mle/DwpRoleBinding.h"
 #include "mle/DwpRoleDef.h"
 #include "mle/DwpDSOFile.h"
+#include "mle/DwpEnumDef.h"
+#include "mle/DwpFile.h"
 #include "mle/DwpGroup.h"
 #include "mle/DwpGroupRef.h"
 #include "mle/DwpScene.h"
 #include "mle/DwpBoot.h"
+#include "mle/DwpCast.h"
+#include "mle/DwpCastRef.h"
 #include "mle/DwpHeaderFile.h"
 #include "mle/DwpInclude.h"
 #include "mle/DwpMediaRef.h"
@@ -129,6 +133,8 @@ void mleDwpInit(void)
 	MleDwpActorSet::initClass();
 	MleDwpActorTemplate::initClass();
 	MleDwpBoot::initClass();
+	MleDwpCast::initClass();
+	MleDwpCastRef::initClass();
 	MleDwpContainer::initClass();
 	MleDwpDelegateAttachment::initClass();	// deprecated
 	MleDwpRoleAttachment::initClass();
@@ -137,6 +143,8 @@ void mleDwpInit(void)
 	MleDwpDelegateDef::initClass();			// deprecated
 	MleDwpRoleDef::initClass();
 	MleDwpDSOFile::initClass();
+	MleDwpEnumDef::initClass();
+	MleDwpFile::initClass();
 	MleDwpForum::initClass();				// deprecated
 	MleDwpSet::initClass();
 	MleDwpForumDef::initClass();			// deprecated

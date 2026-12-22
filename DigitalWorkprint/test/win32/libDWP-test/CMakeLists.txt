@@ -83,23 +83,6 @@ FetchContent_Declare(googletest
   GIT_SHALLOW ON)
 FetchContent_MakeAvailable(googletest)
 
-# Tests that fail on Windows because of defects in the libraries, and not in the
-# tests. They are left out unless DWPTEST_KNOWN_FAILURES is ON; remove them
-# from this list as the defects are fixed.
-#
-# Cast, CastRef and File: mleDwpInit() does not register these items. On Linux
-# they are found by name in libdwp.so, which a static Windows library cannot do.
-#
-# fuzz-mutate (below): an unknown item keyword with a "%" in it, such as
-# "( Bog%s )", ends the process. mlFilenameExpand() in mle-core-util passes it
-# to strftime().
-option(DWPTEST_KNOWN_FAILURES "Also run the tests that are known to fail" OFF)
-set(KNOWN_FAILURES
-  "Items/*.*/Cast"
-  "Items/*.*/CastRef"
-  ItemCompatibilityTest.OlderWorkprintsStillLoad
-  FuzzFindingTest.FileItemThatCannotBeOpenedIsAnError)
-
 set(TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../linux/libDWP-test)
 cmake_path(NORMAL_PATH TEST_DIR)
 
@@ -193,21 +176,17 @@ file(GLOB_RECURSE FUZZ_SEEDS
   ${TEST_DIR}/workprints/*.wpf)
 list(SORT FUZZ_SEEDS)
 add_test(NAME fuzz-replay COMMAND fuzzDwpInput ${FUZZ_SEEDS})
-if (DWPTEST_KNOWN_FAILURES)
-  add_test(NAME fuzz-mutate COMMAND fuzzDwpInput -mutate=20000 -seed=1 ${FUZZ_SEEDS})
-endif()
+add_test(NAME fuzz-mutate COMMAND fuzzDwpInput -mutate=20000 -seed=1 ${FUZZ_SEEDS})
+# An item keyword is looked up as the name of a DLL. A mutated keyword must not
+# load one from an installed Magic Lantern, so only Windows is on the PATH.
+file(TO_CMAKE_PATH "$ENV{SystemRoot}/System32" system_dir)
+set_tests_properties(fuzz-replay fuzz-mutate PROPERTIES
+  ENVIRONMENT "PATH=${system_dir}")
 
 # Register each test with ctest, so a failure is reported for the test that
 # failed and tests can be selected with "ctest -R".
 include(GoogleTest)
-if (DWPTEST_KNOWN_FAILURES)
-  set(filter "*")
-else()
-  list(JOIN KNOWN_FAILURES ":" filter)
-  set(filter "-${filter}")
-endif()
 gtest_discover_tests(exampleProgram
   WORKING_DIRECTORY ${TEST_DIR}
   PROPERTIES TIMEOUT 60
-  DISCOVERY_TIMEOUT 30
-  TEST_FILTER "${filter}")
+  DISCOVERY_TIMEOUT 30)
