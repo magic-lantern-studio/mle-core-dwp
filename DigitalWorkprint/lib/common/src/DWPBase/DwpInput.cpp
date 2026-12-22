@@ -141,6 +141,35 @@ static const char *_mleDir[] = {
     NULL
 };
 
+// On Windows, write the separators of a file name as '/', which the code that
+// resolves names relative to the current file expects. A UNC name is left as
+// it is, because "//" starts the canonical form of a drive ("//C/dir").
+static void normalizeFilename(char *name)
+{
+#ifdef _WINDOWS
+    if ( name[0] == '\\' && name[1] == '\\' )
+        return;
+    for ( char *c = name; *c; c++ )
+        if ( *c == '\\' )
+            *c = '/';
+#else
+    (void) name;
+#endif /* _WINDOWS */
+}
+
+
+// Test for a name that does not depend on the current file: a rooted name, or
+// on Windows one that starts with a drive, such as "C:/dir/file".
+static bool isAbsoluteFilename(const char *name)
+{
+#ifdef _WINDOWS
+    if ( isalpha((unsigned char) name[0]) && name[1] == ':' && name[2] == '/' )
+        return true;
+#endif /* _WINDOWS */
+    return *name == '/';
+}
+
+
 #if 0
 MleDwpInputFile::MleDwpInputFile(const char *f,MleDwpInputFile *n)
 {
@@ -227,6 +256,7 @@ MleDwpInputFile::MleDwpInputFile(const char *f,MleDwpInputFile *n)
 
     // Expand the filename.
     char *expand = mlFilenameExpand((char *)f);
+    normalizeFilename(expand);
     int explen = strlen(expand);
 
     // Initialize the path. The input is expected to be in its canonical form.
@@ -239,7 +269,7 @@ MleDwpInputFile::MleDwpInputFile(const char *f,MleDwpInputFile *n)
     MLE_ASSERT(m_path);
 
     // See if this is an absolute path.
-    if (m_path->isAbsolutePath())
+    if (m_path->isAbsolutePath() || isAbsoluteFilename(expand))
     {
         m_fp = mlFOpen((char *)m_path->getPlatformPath(),"r");
         mlFree(expand);
@@ -284,6 +314,7 @@ MleDwpInputFile::MleDwpInputFile(const char *f,MleDwpInputFile *n)
 
         // Expand again (directory may include environment vars).
         char *tmpExpand = mlFilenameExpand(tmpPath);
+        normalizeFilename(tmpExpand);
 
         // Set the new path.
         m_path->setPath((MlChar *)tmpExpand);
@@ -617,10 +648,11 @@ MleDwpInput::readFilename(MleDwpFilename *f)
         {
             // Expand the filename.
             char *expand = mlFilenameExpand(component);
+            normalizeFilename(expand);
 
             // See if this is an absolute path or no current.
             // Use it directly if it is.
-            if ( *expand == '/' || getPath() == NULL )
+            if ( isAbsoluteFilename(expand) || getPath() == NULL )
             {
                 // Allocate space for the path.
                 char *path = new char[
@@ -694,10 +726,11 @@ MleDwpInput::readFilename(MleDwpFilename *f)
 
     // Expand the filename.
     char *expand = mlFilenameExpand(buffer);
+    normalizeFilename(expand);
 
     // See if this is an absolute path and
     // return success if it is.
-    if ( *expand == '/' )
+    if ( isAbsoluteFilename(expand) )
     {
         mlFree(expand);
         return 0;    // Success.

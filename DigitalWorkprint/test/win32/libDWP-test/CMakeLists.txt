@@ -86,22 +86,9 @@ FetchContent_MakeAvailable(googletest)
 set(TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../linux/libDWP-test)
 cmake_path(NORMAL_PATH TEST_DIR)
 
-# libdwp only treats a path that starts with "/" as absolute, so the tests are
-# given their directories without the drive letter. The build tree therefore
-# has to be on the same drive as the sources.
-string(REGEX REPLACE "^[A-Za-z]:" "" TEST_DIR_NO_DRIVE "${TEST_DIR}")
-string(SUBSTRING "${TEST_DIR}" 0 2 source_drive)
-string(SUBSTRING "${CMAKE_CURRENT_BINARY_DIR}" 0 2 build_drive)
-string(TOLOWER "${source_drive}" source_drive)
-string(TOLOWER "${build_drive}" build_drive)
-if (NOT source_drive STREQUAL build_drive)
-  message(FATAL_ERROR "The build folder must be on the same drive as the sources.")
-endif()
-
 # The files that the tests write go in the build tree.
 set(TMP_DIR ${CMAKE_CURRENT_BINARY_DIR}/tmp)
 file(MAKE_DIRECTORY ${TMP_DIR})
-string(REGEX REPLACE "^[A-Za-z]:" "" TMP_DIR_NO_DRIVE "${TMP_DIR}")
 
 # MLE_DEBUG must match the libdwp build because it changes the layout of some
 # of its classes.
@@ -141,10 +128,11 @@ add_executable(exampleProgram
   ${TEST_DIR}/libdwptest/testBase.cxx
   ${TEST_DIR}/libdwptest/testRoundTrip.cxx
   ${TEST_DIR}/libdwptest/testChecker.cxx
-  compat/testSupportWin32.cxx)
+  compat/testSupportWin32.cxx
+  testDrivePaths.cxx)
 target_compile_definitions(exampleProgram PRIVATE
-  DWPTEST_WORKPRINT_DIR="${TEST_DIR_NO_DRIVE}/workprints"
-  DWPTEST_TMP_DIR="${TMP_DIR_NO_DRIVE}"
+  DWPTEST_WORKPRINT_DIR="${TEST_DIR}/workprints"
+  DWPTEST_TMP_DIR="${TMP_DIR}"
   DWPTEST_TIMEOUT_COMMAND="")
 target_compile_options(exampleProgram PRIVATE /bigobj)
 target_link_libraries(exampleProgram ${MLE_LIBRARIES} psapi GTest::gtest GTest::gmock)
