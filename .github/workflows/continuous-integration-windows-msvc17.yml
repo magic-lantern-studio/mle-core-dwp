@@ -12,8 +12,12 @@ env:
 
 jobs:
   windows-build:
-    name: Windows Build
+    name: Windows Build (${{ matrix.configuration }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [ Debug, Release ]
 
     steps:
       - name: Checkout repository
@@ -30,16 +34,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir %MLE_ROOT%
-          gh run download --repo magic-lantern-studio/mle-core-math --name mle-core-math-windows-Release --dir %MLE_ROOT%
+          gh run download --repo magic-lantern-studio/mle-core-math --name mle-core-math-windows-${{ matrix.configuration }} --dir %MLE_ROOT%
           dir /s /b %MLE_ROOT%
       - name: Build with msbuild
         shell: cmd
         run: |
           cd DigitalWorkprint\lib\win32\build\msvc17
-          msbuild DwpAccess.sln /p:Configuration=Release /p:Platform=x64
+          msbuild DwpAccess.sln /p:Configuration=${{ matrix.configuration }} /p:Platform=x64
       # The rehearsal player links the DLL (DSO) flavour of DWP, which the
       # "DSO Release" configuration installs into lib64\rehearsal.
       - name: Build DSO library with msbuild
+        if: matrix.configuration == 'Release'
         shell: cmd
         run: |
           cd DigitalWorkprint\lib\win32\build\msvc17
@@ -47,5 +52,5 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mle-core-dwp-windows-Release
+          name: mle-core-dwp-windows-${{ matrix.configuration }}
           path: ${{ env.MLE_ROOT }}

@@ -17,6 +17,12 @@
 #include <mle/DwpOutput.h>
 #include <mle/DwpProperty.h>
 
+// The directory for the files that the tests write. The Windows build defines
+// this as a directory in its build tree.
+#ifndef DWPTEST_TMP_DIR
+#define DWPTEST_TMP_DIR "/tmp"
+#endif
+
 // Declare external prototypes.
 
 // Register the DWP test environment, which initializes the DWP library once

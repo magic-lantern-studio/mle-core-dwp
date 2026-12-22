@@ -577,6 +577,13 @@ TEST(DatatypeArrayTest, CommaDirectlyAfterNumberInBuffer) {
 #if defined(__GLIBC__) && (__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 33))
 #define HAVE_HEAP_SIZE 1
 static size_t heapInUse() { return mallinfo2().uordblks; }
+#elif defined(_MSC_VER) && defined(_DEBUG)
+#define HAVE_HEAP_SIZE 1
+static size_t heapInUse() {
+	_CrtMemState state;
+	_CrtMemCheckpoint(&state);
+	return state.lSizes[_NORMAL_BLOCK];
+}
 #endif
 
 namespace datatypetest {

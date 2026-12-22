@@ -159,6 +159,13 @@ std::string readFile(const std::string &path) {
 #if defined(__GLIBC__) && (__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 33))
 #define HAVE_HEAP_SIZE 1
 size_t heapInUse() { return mallinfo2().uordblks; }
+#elif defined(_MSC_VER) && defined(_DEBUG)
+#define HAVE_HEAP_SIZE 1
+size_t heapInUse() {
+	_CrtMemState state;
+	_CrtMemCheckpoint(&state);
+	return state.lSizes[_NORMAL_BLOCK];
+}
 #endif
 
 } // namespace checkertest
@@ -802,6 +809,12 @@ TEST(CheckerTopLevelTest, ItemsThatBelongAtTheTop) {
 
 #ifdef DWPTEST_CHECKER_TOOL
 
+// The command that stops a tool that hangs. Windows has no equivalent, so its
+// build leaves this empty and relies on the ctest timeout.
+#ifndef DWPTEST_TIMEOUT_COMMAND
+#define DWPTEST_TIMEOUT_COMMAND "timeout 20 "
+#endif
+
 namespace checkertest {
 
 struct ToolRun {
@@ -812,7 +825,7 @@ struct ToolRun {
 // Run the tool with the arguments, and give up on it after 20 seconds.
 ToolRun runTool(const std::string &arguments) {
 	ToolRun run;
-	std::string command = std::string("timeout 20 ") + DWPTEST_CHECKER_TOOL + " " + arguments + " 2>&1";
+	std::string command = std::string(DWPTEST_TIMEOUT_COMMAND) + DWPTEST_CHECKER_TOOL + " " + arguments + " 2>&1";
 	FILE *pipe = popen(command.c_str(), "r");
 	if (! pipe) {
 		run.status = -1;
@@ -829,7 +842,12 @@ ToolRun runTool(const std::string &arguments) {
 
 // The directory for the files that a test writes.
 std::string scratchFile(const char *name, const std::string &text) {
+#ifdef _WIN32
+	// A workprint treats the backslashes of TempDir() as escapes.
+	std::string dir = DWPTEST_TMP_DIR;
+#else
 	std::string dir = ::testing::TempDir();
+#endif
 	std::string path = dir + "/dwpchecker_" + std::to_string(getpid()) + "_" + name;
 	FILE *fp = fopen(path.c_str(), "w");
 	if (fp) {

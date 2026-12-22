@@ -57,6 +57,9 @@
 
 // Include Digital Workprint test header files.
 #include "libdwptest.h"
+#ifdef _WIN32
+#include <gmock/gmock.h>
+#endif
 
 namespace roundtrip {
 
@@ -82,7 +85,13 @@ std::string testName(const ::testing::TestParamInfo<std::string> &info) {
 
 std::string readFile(const std::string &path) {
 	std::ifstream in(path, std::ios::binary);
-	return std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+	std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+#ifdef _WIN32
+	// Text files are written with CRLF line endings on Windows.
+	for (size_t pos = text.find("\r\n"); pos != std::string::npos; pos = text.find("\r\n", pos + 1))
+		text.erase(pos, 1);
+#endif
+	return text;
 }
 
 struct Loaded {
@@ -197,7 +206,7 @@ TEST_P(CorpusTest, FileAndBufferSinksAgree) {
 	ASSERT_TRUE(l.root != NULL);
 	std::string buffer = dwptest::writeString(l.root.get());
 
-	std::string path = std::string("/tmp/dwproundtrip") + std::to_string(getpid()) + "_" + GetParam();
+	std::string path = std::string(DWPTEST_TMP_DIR "/dwproundtrip") + std::to_string(getpid()) + "_" + GetParam();
 	{
 		MleDwpOutput out;
 		ASSERT_EQ(0, out.openFile(path.c_str()));
@@ -213,7 +222,7 @@ TEST_P(CorpusTest, FilePointerSinkAgrees) {
 	ASSERT_TRUE(l.root != NULL);
 	std::string buffer = dwptest::writeString(l.root.get());
 
-	std::string path = std::string("/tmp/dwproundtripfp") + std::to_string(getpid()) + "_" + GetParam();
+	std::string path = std::string(DWPTEST_TMP_DIR "/dwproundtripfp") + std::to_string(getpid()) + "_" + GetParam();
 	FILE *fp = fopen(path.c_str(), "w");
 	ASSERT_TRUE(fp != NULL);
 	{
@@ -277,7 +286,7 @@ TEST(InputFromAFilePointerTest, IncludeDoesNotEndTheInput) {
 	// it was given. It was set to NULL, which was an assertion in a debug
 	// build, and "unexpected end of file" with the rest of the workprint lost
 	// otherwise.
-	char dirName[] = "/tmp/dwpfpXXXXXX";
+	char dirName[] = DWPTEST_TMP_DIR "/dwpfpXXXXXX";
 	ASSERT_TRUE(mkdtemp(dirName) != NULL);
 	std::string dir = dirName;
 	{ std::ofstream(dir + "/inc.dwp") << "#DWP 1.0 ascii\n( ActorDef inc )\n"; }
@@ -540,7 +549,7 @@ std::vector<BadInput> badInputs() {
 	// Includes.
 	v.push_back({ "IncludeOfAMissingFile",   withHeader("( Include /nonexistent/dir/none.dwp )"), true });
 	v.push_back({ "IncludeWithoutAName",     withHeader("( Include )"), true });
-	v.push_back({ "IncludeOfADirectory",     withHeader("( Include /tmp )"), true });
+	v.push_back({ "IncludeOfADirectory",     withHeader("( Include " DWPTEST_TMP_DIR " )"), true });
 	// Input that is not text.
 	v.push_back({ "BinaryBytes",             withHeader(std::string("( ActorDef \xff\xfe\x01\x02 )")), false });
 	v.push_back({ "OnlyTheHeader",           "#DWP 1.0 ascii", false });
@@ -572,12 +581,21 @@ void readAndLeave(const std::string &text) {
 }
 }
 
+// What is reported for bad input. The regular expressions of Google Test on
+// Windows do not have alternation, so a matcher is used there.
+#ifdef _WIN32
+#define DWPTEST_BAD_INPUT_ERROR ::testing::AnyOf( \
+	::testing::HasSubstr("DWP input error"), ::testing::HasSubstr("no magic"))
+#else
+#define DWPTEST_BAD_INPUT_ERROR "DWP input error|no magic"
+#endif
+
 class BadInputTest : public ::testing::TestWithParam<BadInput> {};
 
 TEST_P(BadInputTest, ReadingFinishesAndTheErrorIsReported) {
 	const BadInput &c = GetParam();
 	if (c.error) {
-		EXPECT_EXIT(readAndLeave(c.text), ::testing::ExitedWithCode(0), "DWP input error|no magic");
+		EXPECT_EXIT(readAndLeave(c.text), ::testing::ExitedWithCode(0), DWPTEST_BAD_INPUT_ERROR);
 	} else {
 		EXPECT_EXIT(readAndLeave(c.text), ::testing::ExitedWithCode(0), "");
 	}
@@ -630,7 +648,7 @@ TEST(BadInputKeptTest, MissingFileGivesNoWorkprint) {
 TEST(BadInputKeptTest, EmbeddedNulEndsTheInput) {
 	// A NUL in the middle of a file is read as the end of the input.
 	std::string text = withHeader("( ActorDef a )\n") + std::string(1, '\0') + "( ActorDef b )\n";
-	std::string path = "/tmp/dwpnul" + std::to_string(getpid()) + ".dwp";
+	std::string path = DWPTEST_TMP_DIR "/dwpnul" + std::to_string(getpid()) + ".dwp";
 	{ std::ofstream out(path, std::ios::binary); out.write(text.data(), text.size()); }
 	Loaded l = loadFile(path);
 	std::remove(path.c_str());
@@ -746,7 +764,7 @@ TEST(NestingTest, DeepestWorkprintCanBeWrittenCopiedAndDeleted) {
 
 TEST(NestingTest, IncludesCountToo) {
 	// A file that is included is read inside the item that includes it.
-	char dirName[] = "/tmp/dwpnestXXXXXX";
+	char dirName[] = DWPTEST_TMP_DIR "/dwpnestXXXXXX";
 	ASSERT_TRUE(mkdtemp(dirName) != NULL);
 	std::string dir = dirName;
 	std::string text = "#DWP 1.0 ascii\n( ActorDef end )\n";
@@ -783,7 +801,7 @@ TEST(HeaderTest, HeaderWithNothingAfterItIsAnEmptyWorkprint) {
 }
 
 TEST(HeaderTest, EmptyFileIsNotAWorkprint) {
-	std::string path = "/tmp/dwpempty" + std::to_string(getpid()) + ".dwp";
+	std::string path = DWPTEST_TMP_DIR "/dwpempty" + std::to_string(getpid()) + ".dwp";
 	{ std::ofstream out(path); }
 	Loaded l = loadFile(path);
 	std::remove(path.c_str());
@@ -791,12 +809,12 @@ TEST(HeaderTest, EmptyFileIsNotAWorkprint) {
 }
 
 TEST(HeaderTest, DirectoryIsNotAWorkprint) {
-	Loaded l = loadFile("/tmp");
+	Loaded l = loadFile(DWPTEST_TMP_DIR);
 	EXPECT_TRUE(l.root == NULL);
 }
 
 TEST(HeaderTest, EmptyIncludedFileIsReported) {
-	char dirName[] = "/tmp/dwpemptyincXXXXXX";
+	char dirName[] = DWPTEST_TMP_DIR "/dwpemptyincXXXXXX";
 	ASSERT_TRUE(mkdtemp(dirName) != NULL);
 	std::string dir = dirName;
 	{ std::ofstream out(dir + "/empty.dwp"); }
@@ -812,7 +830,7 @@ TEST(HeaderTest, EmptyIncludedFileIsReported) {
 
 namespace roundtrip {
 std::string tempDir(const char *name) {
-	std::string pattern = std::string("/tmp/") + name + "XXXXXX";
+	std::string pattern = std::string(DWPTEST_TMP_DIR "/") + name + "XXXXXX";
 	std::vector<char> buffer(pattern.begin(), pattern.end());
 	buffer.push_back('\0');
 	if (mkdtemp(buffer.data()) == NULL)

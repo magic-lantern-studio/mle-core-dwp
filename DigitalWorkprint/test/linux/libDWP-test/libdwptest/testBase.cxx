@@ -125,6 +125,13 @@ MleDwpActorDef *actorDef(const char *name) {
 #if defined(__GLIBC__) && (__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 33))
 #define HAVE_HEAP_SIZE 1
 size_t heapInUse() { return mallinfo2().uordblks; }
+#elif defined(_MSC_VER) && defined(_DEBUG)
+#define HAVE_HEAP_SIZE 1
+size_t heapInUse() {
+	_CrtMemState state;
+	_CrtMemCheckpoint(&state);
+	return state.lSizes[_NORMAL_BLOCK];
+}
 #endif
 
 } // namespace basetest
@@ -1099,7 +1106,7 @@ class IncludeTest : public ::testing::Test {
 	MleDwpInclude::Enabling saved;
 
 	void SetUp() override {
-		char pattern[] = "/tmp/dwpincludeXXXXXX";
+		char pattern[] = DWPTEST_TMP_DIR "/dwpincludeXXXXXX";
 		ASSERT_TRUE(mkdtemp(pattern) != NULL);
 		dir = pattern;
 		saved = MleDwpInclude::getClassWriteChildren();
