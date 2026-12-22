@@ -101,3 +101,15 @@ TEST(FuzzFindingTest, HighByteInABufferIsNotTheEndOfTheInput) {
 	std::string out = writeString(root.get());
 	EXPECT_NE(std::string::npos, out.find("a\xff" "b"));
 }
+
+// An item keyword is looked up as the name of a library, and that name is
+// expanded. A "%" in it used to end the process on Windows.
+TEST(FuzzFindingTest, KeywordWithAPercentIsAnUnknownItem) {
+	for (const char *keyword : { "Bog%s", "SetD%f", "Bog%" }) {
+		std::string text = std::string("#DWP 1.0 ascii\n( ") + keyword + " x )\n( ActorDef after )\n";
+		WorkprintPtr root = loadString(text);
+		ASSERT_TRUE(root != NULL) << keyword;
+		ASSERT_TRUE(root->getLastChild() != NULL) << keyword;
+		EXPECT_STREQ("after", root->getLastChild()->getName()) << keyword;
+	}
+}

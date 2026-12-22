@@ -25,16 +25,5 @@ Use `Release` in place of `Debug` to test the Release libraries.
 * The tests of `DWPChecker` are built if it is in `MLE_ROOT\bin64`.
 * The tests that look for memory leaks run in the Debug build only.
 
-## Tests that are left out
-
-Some tests fail on Windows because of defects in the libraries. They are listed
-in `CMakeLists.txt`; configure with `-DDWPTEST_KNOWN_FAILURES=ON` to run them.
-
-* The `Cast`, `CastRef` and `File` items are read as unknown items, because
-  `mleDwpInit()` does not register them.
-* `fuzz-mutate` ends on an unknown item keyword that contains a `%`, such as
-  `( Bog%s )`, because `mlFilenameExpand()` in `mle-core-util` passes it to
-  `strftime()`.
-
 The GitHub Action *Unit Tests (Windows 11)* runs these tests after the Windows
 build of `master` has completed.
