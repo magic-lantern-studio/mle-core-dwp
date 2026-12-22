@@ -19,9 +19,8 @@ ctest --test-dir build/libDWP-test -C Debug --output-on-failure
 
 Use `Release` in place of `Debug` to test the Release libraries.
 
-* The build folder must be on the same drive as the sources. `libdwp` does not
-  open a path such as `C:\dir\file.dwp`, so the tests give it paths without the
-  drive letter.
+* `testDrivePaths.cxx`, which is only built on Windows, tests paths with a
+  drive letter and with backslashes.
 * The tests of `DWPChecker` are built if it is in `MLE_ROOT\bin64`.
 * The tests that look for memory leaks run in the Debug build only.
 

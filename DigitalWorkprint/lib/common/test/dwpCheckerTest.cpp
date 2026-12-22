@@ -54,7 +54,6 @@
 #include <mle/MlePath.h>
 #ifdef _WINDOWS
 #include "mle/mlGetOpt.h"
-#include <mle/MleWin32Path.h>
 #else
 #include <unistd.h>
 #include <mle/MleLinuxPath.h>
@@ -68,23 +67,6 @@
 #include "mle/DwpChecker.h"
 
 extern void mleDwpInit(void);
-
-
-#ifdef _WINDOWS
-static char *getCanonicalPath(char *path)
-{
-    char *cpath = NULL;
-    MleWin32Path *wpath = new MleWin32Path((MlChar *)path, true);
-    cpath = strdup((char *)wpath->getPath());
-    delete wpath;
-    return cpath;
-}
-#else
-static char *getCanonicalPath(char *path)
-{
-    return strdup(path);
-}
-#endif /* _WINDOWS */
 
 
 // Argument structures for parser.
@@ -162,7 +144,7 @@ int parseArgs(int argc, char *argv[], ArgStruct *args)
 
         if (! args->workprint)
         {
-            args->workprint = getCanonicalPath(argv[optind]);
+            args->workprint = strdup(argv[optind]);
         } else
         {
             fprintf(stderr,"%s\n",usage_str);
